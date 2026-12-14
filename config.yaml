@@ -1,0 +1,19 @@
+model: Qwen/Qwen3-1.7B
+level: null            # set by gate G2, never by hand
+max_tokens: 4096
+max_num_seqs: 24
+gpu_mem: 0.88
+splits:                # puzzles per split; every split excludes the keys of all earlier ones
+  calib: {n: 20, seed: 100}      # per level
+  pool:  {n: 200, seed: 101}
+  val:   {n: 50, seed: 102}
+  test:  {n: 150, seed: 103}
+  extra: {n: 200, seed: 104}     # used only if G3 says EXTEND
+gsm8k:
+  planted: {split: train, n: 300, seed: 201}
+  retention: {split: test, n: 100, seed: 202}
+k: {calib: 4, pool: 8, val: 4, test: 4, planted: 8, retention: 2, teacher: 4, rediagnose: 4}
+budget_tokens: {A: 250000, B: 250000, R: 500000, D: 500000, B2: 250000}
+rank: {A: 16, B: 16, R: 32, D: 32, B2: 16}     # R and D match the size of the A+B soup (rank 32)
+lr: 1.0e-4
+soup_weights: [0.5, 0.7, 1.0]                  # the same weight for A and B

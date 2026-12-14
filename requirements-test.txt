@@ -1,0 +1,4 @@
+numpy>=1.26,<3
+PyYAML>=6
+pytest>=8
+scikit-learn>=1.5,<1.10
