@@ -1,22 +1,22 @@
 # Residual Growth · BoxNet
 
-**Results pending.** ยังไม่มีผลการทดลองจริง ตัวอย่างที่ใช้ในชุดทดสอบสร้างขึ้นเพื่อเช็กโค้ดเท่านั้น
+**Results pending.** No real experiment results are available yet. Examples used in tests are synthetic and only verify the code.
 
-โปรเจกต์นี้ทดสอบว่า การแยกโจทย์ตามวิธีที่โมเดลพลาดช่วยเลือกข้อมูลสอนและรวม LoRA ได้ดีแค่ไหน เราใช้ตัวจำลอง BoxNet ตรวจแผนในข้อความที่โมเดลสร้าง และใช้ GSM8K วัดผลของการใส่เฉลยผิดกับการรักษาความสามารถด้านคณิตศาสตร์
+This project tests whether grouping problems by how a model fails can improve training data selection and LoRA composition. We use the BoxNet simulator to inspect plans in generated text, and GSM8K to measure the effect of training on incorrect answers and the retention of math ability.
 
-| กลุ่ม | เงื่อนไขสำหรับ 8 ตัวอย่างต่อโจทย์ เรียงตามลำดับ | การนำไปใช้ |
+| Group | Rule over 8 samples per problem, in priority order | Use |
 |---|---|---|
-| solved | คำตอบสุดท้ายถูกอย่างน้อย 7 ครั้ง | ตรวจผลกระทบต่อข้อที่เคยทำได้ |
-| nearly | พบแผนถูกแล้วเสียไปอย่างน้อย 2 ครั้ง | A ฝึกหยุดและตอบหลังแผนถูก |
-| sometimes | ตอบถูกอย่างน้อย 1 ครั้ง | B ฝึกจากคำตอบที่ถูกและสั้น |
-| unclear | พบแผนถูกแล้วเสียไป 1 ครั้ง โดยไม่เคยตอบถูก | เว้นไว้ |
-| never | ไม่พบคำตอบที่ถูก | ตัดออกจากชุดฝึก |
+| solved | Final answer is correct at least 7 times | Measure retention on problems the model already solves |
+| nearly | A correct plan is followed by a wrong answer at least twice | Train A to stop and answer after a correct plan |
+| sometimes | At least one final answer is correct | Train B on correct, concise answers |
+| unclear | A correct plan is followed by a wrong answer once, with no correct answer | Exclude |
+| never | No answer is correct | Exclude from training |
 
-Random สุ่มคำตอบถูกสำหรับงบ token รวมเท่ากับ A และ B ส่วนวิธีรวมมี weighted soup แบบ PEFT `cat`, router เลือกหนึ่งโมเดลต่อโจทย์, distillation จากครู A/B และ sequential residual ที่วัดข้อผิดพลาดใหม่หลังรวม A
+Random samples correct answers with a total token budget equal to A and B combined. The composition methods are a weighted PEFT `cat` soup, a router that selects one model per problem, distillation from teachers A and B, and a sequential residual that measures new errors after combining A.
 
-## เริ่มทดสอบบน CPU
+## Run tests on CPU
 
-ใช้ Python 3.12 หรือ 3.13 จากโฟลเดอร์รากของ repo บน Windows ใช้คำสั่งต่อไปนี้
+Use Python 3.12 or 3.13 from the repository root. On Windows, run:
 
 ```powershell
 python -m venv .venv
@@ -25,11 +25,11 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -m rg.run status
 ```
 
-ชุดทดสอบหลักทำงานออฟไลน์หลังติดตั้งแพ็กเกจ ใช้ `boxnet.solve` และแผนที่ทำให้ผิดเพื่อจำลอง S0–S13 ในโฟลเดอร์ชั่วคราว อีกชุดหยุดโปรเซส rollout แล้วรันต่อด้วยตัวจำลอง vLLM การทดสอบโมเดลจิ๋วจะทำงานเมื่อมี Torch, Transformers, PEFT และ Accelerate โดยสร้าง Qwen3 น้ำหนักสุ่มในเครื่อง
+The main test suite runs offline after dependencies are installed. It simulates S0–S13 in a temporary directory using `boxnet.solve` and deliberately corrupted plans. Another test stops a rollout process and resumes it with a vLLM simulator. The tiny-model test runs when Torch, Transformers, PEFT, and Accelerate are installed; it creates a randomly initialized Qwen3 model locally.
 
-## รันจริงบน GPU
+## Run on a GPU
 
-ใช้ Linux หรือ WSL2, Python 3.12 x86-64 และ NVIDIA GPU ที่รองรับ bfloat16 เป้าหมายคือ RTX 3060 12 GB รันครั้งละหนึ่งงาน ตรวจด้วย `nvidia-smi` และให้มีพื้นที่ว่างบนไดรฟ์ที่รันอย่างน้อย 40 GB **หลัง** ติดตั้งแพ็กเกจ เก็บโฟลเดอร์งานและ cache ไว้บนดิสก์ที่มีพื้นที่เพียงพอ
+Use Linux or WSL2, Python 3.12 x86-64, and an NVIDIA GPU with bfloat16 support. The target is an RTX 3060 with 12 GB of VRAM. Run one job at a time, check the GPU with `nvidia-smi`, and keep at least 40 GB of free disk space on the working drive **after** installing packages. Keep the run directory and cache on a drive with enough space.
 
 ```bash
 git clone https://github.com/Khawpuneiei/Residual_BoxNet.git
@@ -45,34 +45,35 @@ python -m rg.run S1
 python -m rg.run next
 ```
 
-รันทีละคำสั่ง เมื่อ S0 และ S1 ผ่านจริง คำสั่งสุดท้ายจะพิมพ์ `python -m rg.run S2` เมื่อพบข้อผิดพลาดให้หยุดดู [คู่มือรันและส่งต่อ](RUNBOOK.md) ก่อน ระบบจะดาวน์โหลด GSM8K และโมเดล Hugging Face เมื่อถึงขั้นที่ต้องใช้
+Run one command at a time. After S0 and S1 pass on the target machine, the final command prints `python -m rg.run S2`. If an error occurs, stop and read the [runner handoff guide](RUNBOOK.md) before continuing. GSM8K and Hugging Face models are downloaded when a stage needs them.
 
-`requirements.lock` มาจากการ resolve แพ็กเกจข้ามแพลตฟอร์มสำหรับ Linux x86-64 ด้วย uv คำสั่งสร้างอยู่หัวไฟล์ การทดสอบบน CPU ไม่ได้ยืนยันความเข้ากันได้ของชุด GPU ทั้งหมด ให้ใช้ S0 และ S1 ตรวจบนเครื่องจริง
+`requirements.lock` was resolved for Linux x86-64 with uv; the generation command is at the top of the file. CPU tests do not verify the full GPU stack. Run S0 and S1 on the target machine.
 
-## ข้อตกลงในการวัดผล
+## Evaluation criteria
 
-| สมมติฐาน | เกณฑ์ที่กำหนดล่วงหน้า |
+| Hypothesis | Preregistered criterion |
 |---|---|
-| H1 | ขอบบน 95% ของสัดส่วนเฉลยผิดที่วิธี trace เลือก ต่ำกว่าขอบล่างของ high_loss |
-| H2 | ขอบบน 95% ของอัตราส่วน tokens per correct ของ A ต่อ base ต่ำกว่า 1 และ accuracy ลดลงไม่เกิน 5 จุดเปอร์เซ็นต์ |
-| H3 | ขอบล่าง 95% ของผลต่าง accuracy ระหว่าง Soup กับ Random สูงกว่า 0 |
-| H4 | เปรียบเทียบ Router และ Soup เชิงสำรวจ ทั้ง accuracy และจำนวนข้อที่เสียไป |
+| H1 | The 95% upper bound on the fraction of incorrect answers selected by the trace method is below the 95% lower bound for high-loss answers |
+| H2 | The 95% upper bound on the ratio of tokens per correct answer for A versus base is below 1, with an accuracy drop no greater than 5 percentage points |
+| H3 | The 95% lower bound on the accuracy difference between Soup and Random is above 0 |
+| H4 | Exploratory comparison of Router and Soup using accuracy and the number of lost problems |
 
-H1 จำลองตำแหน่งของเฉลยผิดซ้ำในโจทย์ชุดเดิม ช่วงที่รายงานจึงไม่รวมความไม่แน่นอนจากการสุ่มโจทย์ ส่วน H2–H3 ใช้ paired bootstrap ที่ระดับโจทย์ ผลที่ไม่เห็นความต่างยังสรุปว่าทั้งสองวิธีเท่ากันไม่ได้
+H1 simulates repeated positions of incorrect answers within the same problem set, so its interval does not include uncertainty from resampling problems. H2–H3 use paired bootstrap at the problem level. A result with no observed difference does not establish that the methods are equivalent.
 
-## แผนที่โค้ด
+## Code map
 
-| ส่วน | ไฟล์ |
+| Area | Files |
 |---|---|
-| คำสั่ง สถานะ การตัดสินใจ | [run](rg/run.py), [stages](rg/stages.py), [workflow](rg/workflow.py), [gates](rg/gates.py), [schedule](rg/schedule.py) |
-| สร้างโจทย์และตรวจ trace | [data](rg/data.py), [boxnet](rg/boxnet.py), [gsm8k](rg/gsm8k.py), [label](rg/label.py), [relabel](rg/relabel.py), [audit](rg/audit.py) |
-| ข้อมูลเทรนและโมเดล | [sftdata](rg/sftdata.py), [training](rg/training.py), [backend](rg/backend.py), [scripts](scripts), [router](rg/router.py) |
-| การวัดผล | [losses](rg/losses.py), [planted](rg/planted.py), [stats](rg/stats.py), [metrics](rg/metrics.py), [probe](rg/probe.py), [report](rg/report.py) |
+| Commands, state transitions, and decisions | [run](rg/run.py), [stages](rg/stages.py), [workflow](rg/workflow.py), [gates](rg/gates.py), [schedule](rg/schedule.py) |
+| Problem generation and trace checks | [data](rg/data.py), [boxnet](rg/boxnet.py), [gsm8k](rg/gsm8k.py), [label](rg/label.py), [relabel](rg/relabel.py), [audit](rg/audit.py) |
+| Training data and models | [sftdata](rg/sftdata.py), [training](rg/training.py), [backend](rg/backend.py), [scripts](scripts), [router](rg/router.py) |
+| Evaluation | [losses](rg/losses.py), [planted](rg/planted.py), [stats](rg/stats.py), [metrics](rg/metrics.py), [probe](rg/probe.py), [report](rg/report.py) |
 
-`data/`, `runs/`, caches และน้ำหนักโมเดลถูกแยกจาก Git ผลลัพธ์หลักอยู่ที่ `runs/REPORT.md` และ `runs/results.json` หลัง S13
+`data/`, `runs/`, caches, and model weights are excluded from Git. After S13, the main results are in `runs/REPORT.md` and `runs/results.json`.
 
-## ที่มา
+## References
 
-กติกา BoxNet อ้างอิง [SymBench / CodeSteer](https://arxiv.org/abs/2502.04350) และ [R1-Code-Interpreter](https://arxiv.org/abs/2505.21668) โค้ดสร้างและตรวจโจทย์อยู่ใน repo นี้ ส่วนข้อมูลเลขมาจาก [OpenAI GSM8K](https://huggingface.co/datasets/openai/gsm8k) และโมเดลเริ่มต้นคือ [Qwen3-1.7B](https://huggingface.co/Qwen/Qwen3-1.7B)
+The BoxNet rules are based on [SymBench / CodeSteer](https://arxiv.org/abs/2502.04350) and [R1-Code-Interpreter](https://arxiv.org/abs/2505.21668). This repository implements problem generation and checking. The math dataset is [OpenAI GSM8K](https://huggingface.co/datasets/openai/gsm8k), and the base model is [Qwen3-1.7B](https://huggingface.co/Qwen/Qwen3-1.7B).
 
-งานที่เกี่ยวข้องกับโจทย์วิจัยได้แก่ [BoostLoRA](https://arxiv.org/abs/2604.27308) สำหรับการฝึกส่วนที่ยังพลาด, [ROM](https://arxiv.org/abs/2603.22016) และ [Self-Braking Tuning](https://arxiv.org/abs/2505.14604) สำหรับจังหวะการหยุด และ [RHO-LOSS](https://arxiv.org/abs/2206.07137) สำหรับการเลือกตัวอย่าง
+Related work includes [BoostLoRA](https://arxiv.org/abs/2604.27308) for training on remaining errors; [ROM](https://arxiv.org/abs/2603.22016) and [Self-Braking Tuning](https://arxiv.org/abs/2505.14604) for learning when to stop; and [RHO-LOSS](https://arxiv.org/abs/2206.07137) for example selection.
+
