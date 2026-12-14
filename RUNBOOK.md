@@ -1,8 +1,8 @@
-# คู่มือรันและส่งต่องาน
+# Runner and Handoff Guide
 
-## เริ่มงาน
+## Getting started
 
-อ่าน [README](README.md) เพื่อติดตั้งสภาพแวดล้อมบน Linux หรือ WSL2 เปิด virtual environment ในราก repo ทุกครั้ง เช็กพื้นที่ว่างด้วย `df -h .` และ GPU ด้วย `nvidia-smi` ก่อนเริ่มงาน
+Read the [README](README.md) to set up Linux or WSL2. Activate the virtual environment from the repository root every time. Check free disk space with `df -h .` and the GPU with `nvidia-smi` before starting.
 
 ```bash
 source .venv/bin/activate
@@ -11,7 +11,7 @@ python -m rg.run next
 python -m rg.run status
 ```
 
-ทำงานครั้งละหนึ่งขั้น ใช้คำสั่งจาก `next` เมื่อไม่มีงานกำลังทำอยู่ ถ้าเครื่องหยุดกลางคันและสถานะยังเป็น running ให้ตรวจโปรเซสเดิมกับ heartbeat ก่อนรันซ้ำ ตัวอย่างการเก็บ log ของ S3 มีดังนี้
+Run one stage at a time. When no stage is active, use the command printed by `next`. If the machine stops while a stage is marked running, inspect the existing process and heartbeat before restarting. Example for logging S3:
 
 ```bash
 mkdir -p runs
@@ -20,73 +20,74 @@ echo $!
 tail -n 30 runs/S3.log
 ```
 
-ตรวจสถานะทุก 20 นาทีพร้อม GPU และ log เก็บ PID เฉพาะงานที่ตัวเองเริ่ม ตัวเลข heartbeat เป็นของไฟล์ rollout ล่าสุด ตรวจชื่อไฟล์และเวลาก่อนใช้ โดยเฉพาะตอนเทรนหรือคำนวณ loss ซึ่งไม่เขียน heartbeat รายงานขั้นที่รัน จำนวน trace ที่เสร็จ ความเร็ว เวลาคงเหลือ gate ปัญหาและสิ่งที่จะทำต่อ
+Check the status, GPU, and log every 20 minutes. Track only PIDs for jobs you started. A heartbeat describes the latest rollout file; check its filename and timestamp before using it. Training and loss calculations do not write rollout heartbeats. Report the stage, completed traces, speed, remaining time, gate, issues, and next action.
 
-| ผลจาก next | ทำต่อ |
+| Output from `next` | Action |
 |---|---|
-| คำสั่ง Python | ตรวจว่าไม่มีงานซ้ำ แล้วรันคำสั่งนั้น |
-| WAIT FOR HUMAN | ส่งตำแหน่งไฟล์ตรวจให้เจ้าของงาน รอผลครบแล้วรัน next อีกครั้ง |
-| ESCALATE | หยุด ส่งขั้น คำสั่ง log 30 บรรทัดล่าสุด กฎที่ใช้ วิธีแก้ที่ลอง และไฟล์ที่เกี่ยวข้อง เมื่อแก้สาเหตุแล้วเรียกขั้นเดิมตรง ๆ |
-| FINISHED | อ่าน `runs/REPORT.md` คู่กับ `runs/results.json` |
+| Python command | Check that no duplicate job is active, then run the command |
+| WAIT FOR HUMAN | Send the owner the review file locations and wait for all labels before running `next` again |
+| ESCALATE | Stop and report the stage, command, last 30 log lines, applicable rule, attempted fix, and relevant files. After addressing the cause, run that stage again directly |
+| FINISHED | Read `runs/REPORT.md` alongside `runs/results.json` |
 
-ห้ามกรอกผลตรวจแทนคน ห้ามอัปโหลด traces ข้อมูลหรือ weights ห้ามใช้ผล test เพื่อตัดสินใจ และห้ามแก้ prompt เกณฑ์หรือสมมติฐานระหว่างการทดลอง เก็บทุกผลที่รายงานจากไฟล์ของรอบนั้นเท่านั้น
+Do not fill in human review results on someone else's behalf. Do not upload traces, data, or weights. Do not use test results to make decisions, and do not change prompts, thresholds, or hypotheses during the experiment. Report only results recorded in files from the run.
 
-## รายการขั้น
+## Stages
 
-| ขั้น | งานและเงื่อนไข |
+| Stage | Work and conditions |
 |---|---|
-| S0 | ตรวจเวอร์ชัน Linux/CUDA, พื้นที่ 40 GB, pytest, สร้าง smoke, calibration และ GSM8K train |
-| S1 | G1 ตรวจการตอบจบและการมีแผนสุดท้ายจาก 5 โจทย์ × 2 ตัวอย่าง |
-| S2 | G2 เลือกระดับจาก 6 ระดับ × 20 โจทย์ × 4 ตัวอย่าง บันทึกค่าที่เลือกลง `runs/config.json` แล้วสร้าง pool และ val |
-| S3 | ตรึงไฟล์ตั้งค่าและโค้ด วินิจฉัย pool 200 × 8 ด้วย G3 ขยายได้อีก 200 ข้อ เก็บเวลาประมาณใน `runs/S3/schedule.json` |
-| S4 | สร้างใบตรวจและรอ G4 |
-| S5 | ระหว่างรอ S4 ให้ทำ GSM8K planted 300 × 8 คำนวณ loss ของเฉลยจริงและเฉลยผิด แล้วจำลอง H1 |
-| S6 | หลัง S4 และ S5 ผ่าน สร้าง A, B, R โดยต้องได้อย่างน้อย 60 เป้าหมายที่แตกต่างกันต่อชุด |
-| S7 | เทรน A, B ที่ rank 16 และ R ที่ rank 32 ตรวจ G5 ทุกครั้ง |
-| S8 | ตรวจ G6 บน val ทั้ง base, A, B, R และ soup ที่ให้น้ำหนักเท่ากันทั้งสองตัว เลือกน้ำหนักที่ accuracy ห่างจากค่าสูงสุดไม่เกิน 2 จุดและใช้ token ต่อคำตอบถูกน้อยที่สุด |
-| S9 | เปิด test กับ GSM8K retention ครั้งแรก ทดสอบ base, base2 อีก seed, A, B, R, soup และตรวจ base อีก 30 ข้อที่เพดาน 8192 |
-| S10 | ฝึก router จาก pool และใช้คำตอบ S9 ที่มีอยู่ เปรียบเทียบ oracle ที่เลือกแขนดีที่สุดโดยเห็นผลแล้ว |
-| S11 | ให้ A ตอบ nearly และ B ตอบ sometimes แล้วฝึก D rank 32 ตรวจ G5 และ G6 ก่อนทดสอบ |
-| S12 | รวม A กับ base ทดสอบ pool ใหม่ ฝึก B2 rank 16 เฉพาะ sometimes รอบใหม่ที่ไม่เป็น never รอบแรก รวมโมเดลแล้วตรวจ val ก่อน test |
-| S13 | เขียนรายงาน 7 ส่วนจากไฟล์ใน runs และส่งให้คนอ่าน |
+| S0 | Check Linux/CUDA versions and 40 GB free space, run pytest, and create smoke, calibration, and GSM8K training splits |
+| S1 | G1 checks completion and presence of a final plan across 5 problems × 2 samples |
+| S2 | G2 selects a level from 6 levels × 20 problems × 4 samples, records it in `runs/config.json`, and creates pool and validation splits |
+| S3 | Freeze config and code; diagnose a 200 × 8 pool with G3, extend by another 200 problems if needed, and record the time estimate in `runs/S3/schedule.json` |
+| S4 | Create the audit sheet and wait for G4 |
+| S5 | While S4 is waiting, run 300 × 8 GSM8K planted examples, calculate loss for correct and incorrect answers, and simulate H1 |
+| S6 | After S4 and S5 pass, build A, B, and R with at least 60 distinct targets per set |
+| S7 | Train A and B at rank 16 and R at rank 32; check G5 after each run |
+| S8 | Check G6 on validation for base, A, B, R, and an equally weighted soup. Choose a weight within 2 percentage points of the best accuracy that uses the fewest tokens per correct answer |
+| S9 | Open the test split and GSM8K retention set for the first time. Evaluate base, base2 with another seed, A, B, R, and soup; also evaluate base on 30 more problems with an 8192-token limit |
+| S10 | Train a router on the pool using existing S9 answers; compare it with an oracle that selects the best arm with hindsight |
+| S11 | Have A answer nearly problems and B answer sometimes problems, then train D at rank 32. Check G5 and G6 before testing |
+| S12 | Combine A with base and evaluate on a new pool. Train B2 at rank 16 on a new sometimes round that was not never in the first round, merge the model, and check validation before testing |
+| S13 | Write the seven-part report from files in `runs` and deliver it for review |
 
-ชุดข้อมูลสร้างครั้งเดียวตามลำดับใช้งาน หากต้องขยาย pool ให้สร้าง extra ก่อน test และตัดโจทย์ที่ใช้งานไปแล้วออกทุกครั้ง ไม่มีการสร้างไฟล์ test หรือ retention ก่อน S9 ไฟล์ `config.yaml` เก็บต้นฉบับเสมอ ค่าระดับและโมเดลที่เลือกอ่านจาก `runs/config.json`
+Datasets are created once in order of use. If the pool must be extended, create the extra split before test and remove previously used problems. Do not create test or retention files before S9. Keep `config.yaml` as the original; read the selected level and model from `runs/config.json`.
 
-## การตรวจโดยคน
+## Human review
 
-เปิด `runs/S4/audit.md` ดูโจทย์ ป้ายที่ระบบให้ ตำแหน่งแผนถูก และตอนท้ายของข้อความ เทียบกับ `runs/S4/audit.csv` ทีละแถว กรอก `human_agrees` เป็น `y` หรือ `n` และใส่คำอธิบายใน `note` ได้ คงลำดับ แถว และคอลัมน์เดิม ใช้ UTF-8 ถ้าต้องอ่าน trace เต็ม ให้ค้นด้วย id และ sample ใน `runs/S3/base_pool.traces.jsonl` หรือ `base_extra.traces.jsonl`
+Open `runs/S4/audit.md` to review each problem, the system label, the correct-plan position, and the end of the response. Compare each row with `runs/S4/audit.csv`. Fill `human_agrees` with `y` or `n`, and optionally add an explanation in `note`. Preserve the row order and columns, and save as UTF-8. To inspect a full trace, look up its id and sample in `runs/S3/base_pool.traces.jsonl` or `base_extra.traces.jsonl`.
 
-เมื่อครบ 50 แถวให้รัน `python -m rg.run S4` อีกครั้ง เกณฑ์คือเห็นด้วยอย่างน้อย 34 จาก 40 รายการน่าสงสัย และ 9 จาก 10 รายการสุ่ม หากไม่ผ่าน ดูรายการที่เห็นต่างใน `runs/S4/summary.json` แล้วส่งต่อเพื่อตรวจ parser
+After all 50 rows are complete, run `python -m rg.run S4` again. The gate requires agreement on at least 34 of 40 suspicious items and 9 of 10 random items. If it fails, inspect disagreements in `runs/S4/summary.json` and escalate for parser review.
 
-## การตอบสนองของระบบ
+## Automated responses
 
-| กฎ | การทำงาน |
+| Rule | Action |
 |---|---|
-| A1 | ลอง smoke ด้วยเพดาน 6144 จากนั้นลองระดับ 1 ถ้ายังไม่ผ่านให้หยุด |
-| A2, A4, A7, A8, A11 | หยุดและส่งต่อพร้อมหลักฐาน |
-| A3 | เปลี่ยนเป็น Qwen3-0.6B แล้วทำ smoke และ calibration ใหม่ครั้งเดียว |
-| A5 | ขยาย pool โดยสร้าง trace เฉพาะโจทย์ใหม่ |
-| A6 | ตรวจ 100 trace ที่ไม่สำเร็จที่ 25%, 50%, 75%, 100% ของการคิด แล้วหยุดพร้อมจำนวนที่ทำได้เฉพาะเมื่อตัดก่อนจบ หากถึง 15 ให้รายงานว่าอาจมีการคิดเกินที่มองไม่เห็นในข้อความ |
-| A9 | เมื่อเจอ NaN ลองฝึกใหม่ด้วย learning rate 5e-5 หนึ่งครั้ง |
-| A10 | ฝึกรอบที่ขาดอีกครั้งด้วย seed เดิม ตัวฝึกบันทึกเฉพาะน้ำหนัก จึงเริ่มรอบที่ขาดใหม่โดยไม่กู้ optimizer |
-| A12 | ฝึกใหม่ที่งบครึ่งหนึ่งได้ครั้งเดียวต่อ adapter เมื่อ soup มีปัญหา ให้ตรวจส่วนประกอบใหม่และประเมิน soup ที่เกี่ยวข้องอีกครั้ง |
-| A13 | บันทึกการลดลงของ accuracy แล้วดำเนินการต่อโดยไม่ปรับจูน |
+| A1 | After a failed smoke, try a 6144-token limit once, then try level 1. Stop if it still fails |
+| A2, A4, A7, A8, A11 | Stop and escalate with evidence |
+| A3 | Switch to Qwen3-0.6B and repeat smoke and calibration once |
+| A5 | Extend the pool by generating traces only for new problems |
+| A6 | Inspect 100 unsuccessful traces at 25%, 50%, 75%, and 100% of reasoning. If stopping early, report how many were checked; if 15 are reached, report possible hidden overthinking |
+| A9 | If NaN occurs, retry training once with learning rate 5e-5 |
+| A10 | Rerun a missing round with the same seed. Training saves only model weights, so restart the missing round without restoring the optimizer |
+| A12 | Retry once per adapter with half the budget. If a soup has an issue, recheck its components and reevaluate the relevant soup |
+| A13 | Record any accuracy drop and continue without tuning |
 
-เมื่อคาดว่าจะใช้เวลาเกิน 30 ชั่วโมง ระบบลดงานตามลำดับ S12, S11, retention ของ A/B และขนาด planted เหลือ 150 เก็บ base2, Random และการตรวจโดยคนเสมอ ดูการตัดสินใจแต่ละขั้นใน `runs/S*/events.json` และแถวที่ยาวเกินไปใน `runs/adapters/*/input.json`
+When estimated runtime exceeds 30 hours, the system reduces work in this order: S12, S11, A/B retention, then planted set size to 150. Always retain base2, Random, and human review. Check per-stage decisions in `runs/S*/events.json` and overly long rows in `runs/adapters/*/input.json`.
 
-## เมื่อมีปัญหาระหว่างรัน
+## Handling problems
 
-| อาการ | วิธีรับมือ |
+| Symptom | Response |
 |---|---|
-| heartbeat ของ rollout เดิมเกิน 15 นาทีและ GPU 0% | ตรวจ log และ PID หยุดเฉพาะงานที่ตัวเองเริ่ม แล้วรันขั้นเดิม |
-| หน่วยความจำหมดตอนโหลด vLLM | ลอง `--gpu-mem 0.80` |
-| หน่วยความจำหมดระหว่างสร้าง trace | ลดเป็น `--max-num-seqs 16` แล้ว 12 ตามลำดับ |
-| vLLM รายงาน preemption บ่อย | เริ่มใหม่ที่ `--max-num-seqs 16` |
-| หน่วยความจำหมดตอนฝึก | ลอง `--max-len 4096` และรายงานจำนวนแถวที่ถูกตัดทิ้ง |
-| GPU ต่ำกว่า 70% และไม่มีคำเตือนเรื่องหน่วยความจำ | ขั้นถัดไปลอง 32 และ 48 ลำดับพร้อมกัน เก็บค่าที่เร็วกว่า |
-| ต่ำกว่า 150 token/s | ดูงานอื่นด้วย `nvidia-smi` ถ้าไม่มีให้ส่งต่อ |
-| ชนเพดานเกิน 60% หรือข้อความซ้ำยาว | จดเป็นข้อสังเกต คง sampling เดิม |
-| พื้นที่ต่ำกว่า 10 GB | หยุดและส่งต่อ เก็บ trace ทั้งหมดไว้ |
-| GPU สูงกว่า 85°C ต่อเนื่อง 10 นาที | พัก 10 นาทีแล้วค่อยทำต่อ |
+| Existing rollout heartbeat is over 15 minutes old and GPU is at 0% | Check logs and PID, stop only the job you started, then rerun the stage |
+| Out of memory while loading vLLM | Try `--gpu-mem 0.80` |
+| Out of memory while generating traces | Reduce to `--max-num-seqs 16`, then 12 |
+| vLLM reports frequent preemption | Restart with `--max-num-seqs 16` |
+| Out of memory during training | Try `--max-len 4096` and report how many rows were truncated |
+| GPU utilization below 70% without memory warnings | In the next run, try 32 and 48 concurrent sequences and keep the faster setting |
+| Throughput below 150 token/s | Check for other GPU jobs with `nvidia-smi`; if none, escalate |
+| More than 60% of responses hit the token limit or repeat for a long time | Record the observation and keep the sampling settings |
+| Free disk space below 10 GB | Stop and escalate; preserve all traces |
+| GPU stays above 85°C for 10 minutes | Pause for 10 minutes before continuing |
 
-ตัวเลือกที่ผู้รันปรับได้มีเพียงสามตัวที่ระบุในตาราง หยุดและส่งต่อถ้าไม่มีแถวที่ตรงกับอาการหรือแก้แล้วปัญหาเดิมยังเกิดซ้ำ อย่าแก้ STATUS ด้วยมือ เมื่อ rollout สะดุด ระบบข้ามคู่ id และ sample ที่เขียนครบแล้ว แถวที่เขียนไม่จบจะสร้างใหม่ การจัดกลุ่มคำขอใหม่อาจทำให้ seed ของตัวอย่างที่เหลือแตกต่างจากการรันต่อเนื่อง
+Only adjust the three options listed in the table. Stop and escalate if no row matches the issue, or if the same issue persists after the prescribed fix. Do not edit STATUS by hand. When a rollout is interrupted, completed id/sample pairs are skipped and incomplete lines are regenerated. Regrouping requests can change the seeds of remaining samples compared with an uninterrupted run.
+
