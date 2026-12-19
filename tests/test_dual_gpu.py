@@ -1,6 +1,6 @@
 import json
 import threading
-from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 
@@ -71,3 +71,21 @@ def test_rollout_routes_gpu_and_isolates_heartbeat(tmp_path, monkeypatch):
 def test_rejects_insufficient_vram():
     with pytest.raises(RuntimeError, match="free VRAM"):
         dual.check_devices([{"name": "busy", "total": 12000, "free": 1000}], 0.88)
+
+
+def test_run_isolates_stages_in_subprocesses(monkeypatch):
+    monkeypatch.chdir(dual.ROOT)
+    commands = iter(("python -m rg.run S10", "python -m rg.run S11", "FINISHED"))
+    monkeypatch.setattr(dual.run, "status", lambda: {})
+    monkeypatch.setattr(dual.run, "next_command", lambda _: next(commands))
+    calls = []
+
+    def fake_run(cmd, *, cwd):
+        calls.append((cmd, cwd))
+        return SimpleNamespace(returncode=0)
+
+    monkeypatch.setattr(dual.subprocess, "run", fake_run)
+    assert dual.main(["run", "--devices", "1,0", "--gpu-mem", "0.8"]) == 0
+    assert [cmd[2] for cmd, _ in calls] == ["S10", "S11"]
+    assert all(cwd == dual.ROOT and cmd[3:] == ["--devices", "1,0", "--gpu-mem", "0.8"]
+               for cmd, cwd in calls)

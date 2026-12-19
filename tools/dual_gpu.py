@@ -225,10 +225,20 @@ def main(argv=None):
     if any(v <= 0 for v in overrides.values()) or overrides.get("gpu_mem", 1) > 1:
         parser.error("invalid GPU options")
     if args.command == "run":
-        nxt = run.next_command(run.status())
-        if not nxt.startswith("python -m rg.run "):
-            print(nxt)
-            return 0 if nxt == "FINISHED" else 2
+        while True:
+            nxt = run.next_command(run.status())
+            if not nxt.startswith("python -m rg.run "):
+                print(nxt)
+                return 0 if nxt == "FINISHED" else 2
+            stage = nxt.split()[-1]
+            cmd = [sys.executable, str(Path(__file__).resolve()), stage,
+                   "--devices", args.devices]
+            for name, value in overrides.items():
+                cmd += ["--" + name.replace("_", "-"), str(value)]
+            # Each stage exits before the next starts, releasing CUDA allocator caches.
+            result = subprocess.run(cmd, cwd=ROOT)
+            if result.returncode:
+                return result.returncode
     indices = tuple(int(i) for i in args.devices.split(","))
     devices = inventory(indices)
     DEVICE_IDS = tuple(d["uuid"] for d in devices)
@@ -242,34 +252,23 @@ def main(argv=None):
         return 0
     backend.script, backend.rollout = routed_script, routed_rollout
     stages.Experiment = DualExperiment
-    while True:
-        if args.command == "run":
-            nxt = run.next_command(run.status())
-            if not nxt.startswith("python -m rg.run "):
-                print(nxt)
-                return 0 if nxt == "FINISHED" else 2
-            stage = nxt.split()[-1]
-        else:
-            stage = args.command
-        state = run.status()
-        if state[stage]["state"] == "done":
-            print(stage, state[stage]["gate"], state[stage]["action"])
-            return 0
-        for earlier in run.STAGES[:run.STAGES.index(stage)]:
-            if stage == "S5" and earlier == "S4" and state[earlier]["state"] == "waiting_human":
-                continue
-            if state[earlier]["state"] != "done":
-                raise RuntimeError(f"{stage} requires {earlier} to be done")
-        if stage in ("S7", "S8", "S9", "S11"):
-            fresh = inventory(indices)
-            if tuple(d["uuid"] for d in fresh) != DEVICE_IDS:
-                raise RuntimeError("GPU mapping changed")
-            check_devices(fresh, overrides.get("gpu_mem", read(RUNS / "config.json")["gpu_mem"]))
-            record_manifest()
-        if not run.run_stage(stage, overrides):
-            return 1
-        if args.command != "run":
-            return 0
+    stage = args.command
+    state = run.status()
+    if state[stage]["state"] == "done":
+        print(stage, state[stage]["gate"], state[stage]["action"])
+        return 0
+    for earlier in run.STAGES[:run.STAGES.index(stage)]:
+        if stage == "S5" and earlier == "S4" and state[earlier]["state"] == "waiting_human":
+            continue
+        if state[earlier]["state"] != "done":
+            raise RuntimeError(f"{stage} requires {earlier} to be done")
+    if stage in ("S7", "S8", "S9", "S10", "S11", "S12"):
+        fresh = inventory(indices)
+        if tuple(d["uuid"] for d in fresh) != DEVICE_IDS:
+            raise RuntimeError("GPU mapping changed")
+        check_devices(fresh, overrides.get("gpu_mem", read(RUNS / "config.json")["gpu_mem"]))
+        record_manifest()
+    return 0 if run.run_stage(stage, overrides) else 1
 
 
 if __name__ == "__main__":

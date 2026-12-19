@@ -40,11 +40,11 @@ python tools/dual_gpu.py check --devices 0,1
 python tools/dual_gpu.py run --devices 0,1
 ```
 
-`check` verifies GPU identity, BF16 support and free VRAM. `run` follows the existing stage gates and stops when human review or escalation is required. Complete the S4 audit first and place the reviewed CSV at `runs/S4/audit.csv` with its original identifiers and columns intact. Do not run a second experiment process alongside the launcher.
+`check` verifies GPU identity, BF16 support and free VRAM. `run` follows the existing stage gates and stops when human review or escalation is required. Each stage runs in a fresh process to release CUDA memory before the next stage. Complete the S4 audit first and place the reviewed CSV at `runs/S4/audit.csv` with its original identifiers and columns intact. Do not run a second experiment process alongside the launcher.
 
 S7 trains independent adapters concurrently. S8 evaluates the individual adapters concurrently before the original soup selection and retry logic. S9 evaluates independent arms concurrently, and S11 generates the two teacher sets concurrently. Other steps remain sequential where they depend on earlier results. Each GPU gets its own vLLM process and VRAM budget. `--gpu-mem` and `--max-num-seqs` apply per worker.
 
-Monitor rollout progress in `runs/dual_gpu/gpu0/runs/heartbeat.json` and `runs/dual_gpu/gpu1/runs/heartbeat.json`. The slot numbers follow the order in `--devices`. The launcher records its hash and GPU UUIDs in `runs/dual_gpu/launcher.json` on the first parallel stage. Keep the same launcher and GPU order when resuming. Two workers also need additional host RAM. If WSL runs out of RAM, preserve the checkpoints and use the original single-GPU stage runner until sufficient RAM is available.
+Monitor rollout progress in `runs/dual_gpu/gpu0/runs/heartbeat.json` and `runs/dual_gpu/gpu1/runs/heartbeat.json`. The slot numbers follow the order in `--devices`. The launcher records its hash and GPU UUIDs in `runs/dual_gpu/launcher.json` on the first GPU stage from S7 onward. Keep the same launcher and GPU order when resuming. Two workers also need additional host RAM. If WSL runs out of RAM, preserve the checkpoints and use the original single-GPU stage runner until sufficient RAM is available.
 
 For a single stage, replace `run` with the stage name, such as `S7`. The existing stage lock and prerequisite checks still apply.
 
