@@ -350,3 +350,33 @@ def test_probe_counts_earlier_successes(experiment, monkeypatch):
     monkeypatch.setattr(probe, "generate", fake_generate)
     result = probe.early_exit("model", [p], traces, traces, Tokenizer(), {})
     assert result == {"earlier_only": 15, "n": 100, "threshold_met": True}
+
+
+def test_dual_gpu_pipeline(experiment, monkeypatch):
+    import threading
+
+    from rg import stages
+    from tools import dual_gpu as dual
+
+    monkeypatch.setattr(stages, "Experiment", dual.DualExperiment)
+    original_train = backend.train
+    barrier = threading.Barrier(2, timeout=10)
+    slots = {}
+    lock = threading.Lock()
+
+    def train(model, dataset, out, lr, rank, max_len):
+        if out.name in ("A", "B"):
+            with lock:
+                slots[out.name] = dual.SLOT.get()
+            barrier.wait()
+        return original_train(model, dataset, out, lr, rank, max_len)
+
+    monkeypatch.setattr(backend, "train", train)
+    for stage in ("S0", "S1", "S2", "S3", "S4", "S5"):
+        assert run.run_stage(stage)
+    assert run.next_command(run.status()) == "WAIT FOR HUMAN"
+    vote()
+    for stage in ("S4", "S6", "S7", "S8", "S9", "S10", "S11", "S12", "S13"):
+        assert run.run_stage(stage)
+    assert slots == {"A": 0, "B": 1}
+    assert run.next_command(run.status()) == "FINISHED"
