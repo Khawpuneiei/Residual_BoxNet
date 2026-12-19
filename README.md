@@ -1,6 +1,6 @@
 # Residual Growth on BoxNet: which failures can a model still learn from?
 
-**Status: code ready, results pending.** The pipeline is written and its CPU tests pass. Initial experiment stages have completed. The human audit and later stages remain pending. Examples used in the tests are synthetic and only verify the code.
+**Status: partial results available.** See the [S3 and S5 results](reports/partial-results.md). The human audit and later stages remain pending. Examples used in the tests are synthetic and only verify the code.
 
 This small project groups problems by *how* a reasoning model fails, then uses the groups to choose training data and to grow LoRA adapters. BoxNet, a box-moving puzzle, is a useful test case: a simulator can check every plan the model writes while it thinks, so we can see when it found a correct plan and then lost it. No LLM judge is used. GSM8K measures the effect of wrong training answers and checks that math ability is kept.
 
