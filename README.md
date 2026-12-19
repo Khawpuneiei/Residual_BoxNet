@@ -1,8 +1,20 @@
 # Residual Growth on BoxNet: which failures can a model still learn from?
 
-**Status: partial results available.** See the [S3 and S5 results](reports/partial-results.md). The human audit and later stages remain pending. Examples used in the tests are synthetic and only verify the code.
+**Status: partial results available.** S0–S3 and S5 are complete. S4 awaits human review, and S6–S13 have not run. See the [partial results](reports/partial-results.md) for methods and caveats.
 
 This small project groups problems by *how* a reasoning model fails, then uses the groups to choose training data and to grow LoRA adapters. BoxNet, a box-moving puzzle, is a useful test case: a simulator can check every plan the model writes while it thinks, so we can see when it found a correct plan and then lost it. No LLM judge is used. GSM8K measures the effect of wrong training answers and checks that math ability is kept.
+
+## Results so far
+
+| Experiment | Observed result |
+|---|---|
+| BoxNet diagnosis, S3 | 1,831 of 3,200 traces correct (57.22%) across 400 level-1 puzzles |
+| GSM8K base model, S5 | 2,020 of 2,400 traces correct (84.17%) across 300 training examples |
+| H1 planted-label simulation, S5 | Planted errors made up 0.24% of trace-selected examples on average, compared with 16.85% for high loss |
+
+Across 1,000 error placements on the fixed GSM8K examples, H1 met its criterion. Trace selection chose 43.31 examples per placement on average, while high loss chose 60. The intervals cover placement uncertainty only. The BoxNet run was flagged as low-data because only 19 puzzles fell in the sometimes group, and its labels await the S4 audit.
+
+No residual adapter has been trained or evaluated yet. H2–H4 and any improvement over the base model remain unmeasured. See the [partial report](reports/partial-results.md) for placement intervals and limitations.
 
 ## Questions
 
@@ -36,6 +48,8 @@ Each problem is sampled 8 times. Rules are applied in this order:
 
 ## Models
 
+Only the base model has been evaluated so far. The adapters and routing methods below are planned for later stages.
+
 | Model | Training data | Role |
 |---|---|---|
 | [Qwen3-1.7B](https://huggingface.co/Qwen/Qwen3-1.7B) | None | Base model, in thinking mode |
@@ -47,7 +61,7 @@ Each problem is sampled 8 times. Rules are applied in this order:
 | Distill | Answers from A and B as teachers | One student adapter |
 | Sequential | New errors, measured after A is merged into the base model | Second growth round |
 
-The target hardware is one RTX 3060 with 12 GB, running one job at a time.
+The single-GPU runner targets an RTX 3060 with 12 GB. An optional [two-GPU launcher](RUNBOOK.md#two-gpu-execution) runs independent work concurrently.
 
 ## Data
 
@@ -113,6 +127,13 @@ python -m rg.run next
 ```
 
 Run one command at a time. CPU tests do not verify the full GPU stack, so S0 and S1 must pass on the target machine first. The final command then prints `python -m rg.run S2`. If an error occurs, stop and read the [runner guide](RUNBOOK.md) before continuing. Models and GSM8K are downloaded when a stage needs them.
+
+For two GPUs, the launcher checks both devices and follows the same stage gates.
+
+```bash
+python tools/dual_gpu.py check --devices 0,1
+python tools/dual_gpu.py run --devices 0,1
+```
 
 `requirements.lock` was resolved for Linux x86-64 with uv; the generation command is at the top of the file. `data/`, `runs/`, caches and model weights are excluded from Git.
 
