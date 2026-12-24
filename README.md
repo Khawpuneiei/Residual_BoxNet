@@ -1,6 +1,6 @@
 # Residual Growth on BoxNet: which failures can a model still learn from?
 
-**Status: partial results available.** S0–S3 and S5 are complete. S4 awaits human review, and S6–S13 have not run. See the [partial results](reports/partial-results.md) for methods and caveats.
+**S0–S5 complete.** Human review passed. The initial S6 training set for adapter B contained 55 distinct traces, below the required 60. [Partial results](reports/partial-results.md)
 
 This small project groups problems by *how* a reasoning model fails, then uses the groups to choose training data and to grow LoRA adapters. BoxNet, a box-moving puzzle, is a useful test case: a simulator can check every plan the model writes while it thinks, so we can see when it found a correct plan and then lost it. No LLM judge is used. GSM8K measures the effect of wrong training answers and checks that math ability is kept.
 
@@ -9,10 +9,11 @@ This small project groups problems by *how* a reasoning model fails, then uses t
 | Experiment | Observed result |
 |---|---|
 | BoxNet diagnosis, S3 | 1,831 of 3,200 traces correct (57.22%) across 400 level-1 puzzles |
+| Human audit, S4 | The reviewer agreed with 40/40 flagged examples and 10/10 random examples |
 | GSM8K base model, S5 | 2,020 of 2,400 traces correct (84.17%) across 300 training examples |
 | H1 planted-label simulation, S5 | Planted errors made up 0.24% of trace-selected examples on average, compared with 16.85% for high loss |
 
-Across 1,000 error placements on the fixed GSM8K examples, H1 met its criterion. Trace selection chose 43.31 examples per placement on average, while high loss chose 60. The intervals cover placement uncertainty only. The BoxNet run was flagged as low-data because only 19 puzzles fell in the sometimes group, and its labels await the S4 audit.
+Across 1,000 error placements on the fixed GSM8K examples, H1 met its criterion. Trace selection chose 43.31 examples per placement on average, while high loss chose 60. The intervals cover placement uncertainty only. The BoxNet run was flagged as low-data because only 19 puzzles fell in the sometimes group.
 
 No residual adapter has been trained or evaluated yet. H2–H4 and any improvement over the base model remain unmeasured. See the [partial report](reports/partial-results.md) for placement intervals and limitations.
 
