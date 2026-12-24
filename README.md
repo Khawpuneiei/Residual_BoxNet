@@ -1,6 +1,6 @@
 # Residual Growth on BoxNet: which failures can a model still learn from?
 
-**S0–S5 complete.** Human review passed. The initial S6 training set for adapter B contained 55 distinct traces, below the required 60. [Partial results](reports/partial-results.md)
+**S0–S6 complete.** Human review passed. All three training sets cleared the minimum of 60 distinct traces after a change to B's selection rule. [Partial results](reports/partial-results.md)
 
 This small project groups problems by *how* a reasoning model fails, then uses the groups to choose training data and to grow LoRA adapters. BoxNet, a box-moving puzzle, is a useful test case: a simulator can check every plan the model writes while it thinks, so we can see when it found a correct plan and then lost it. No LLM judge is used. GSM8K measures the effect of wrong training answers and checks that math ability is kept.
 
@@ -12,10 +12,11 @@ This small project groups problems by *how* a reasoning model fails, then uses t
 | Human audit, S4 | The reviewer agreed with 40/40 flagged examples and 10/10 random examples |
 | GSM8K base model, S5 | 2,020 of 2,400 traces correct (84.17%) across 300 training examples |
 | H1 planted-label simulation, S5 | Planted errors made up 0.24% of trace-selected examples on average, compared with 16.85% for high loss |
+| Training sets, S6 | A had 91 distinct traces, B had 71 and Random had 161 |
 
 Across 1,000 error placements on the fixed GSM8K examples, H1 met its criterion. Trace selection chose 43.31 examples per placement on average, while high loss chose 60. The intervals cover placement uncertainty only. The BoxNet run was flagged as low-data because only 19 puzzles fell in the sometimes group.
 
-No residual adapter has been trained or evaluated yet. H2–H4 and any improvement over the base model remain unmeasured. See the [partial report](reports/partial-results.md) for placement intervals and limitations.
+The original limit of three traces per puzzle yielded only 55 distinct traces for B. Before training, the project owner approved a limit of four for B, keeping its target budget at 250,000 tokens. H2–H4 await evaluation. [Selection details](reports/partial-results.md#approved-change-before-training)
 
 ## Questions
 

@@ -42,3 +42,7 @@ The H1 criterion is met in this simulation because the trace interval's upper bo
 | Random | 139 | 161 | 161 | 500,611 |
 
 S6 requires at least 60 distinct traces per training set. With 19 eligible puzzles and a cap of three traces per puzzle, B could contain at most 57. Two puzzles supplied only two correct answers each, giving 55 in total. Repetition filled the token budget while leaving the distinct count at 55.
+
+### Approved change before training
+
+After the initial S6 failure and before validation or test evaluation, the project owner approved raising the per-puzzle cap for B from three to four. The selector takes the shortest correct traces from the same 19 puzzles. This yielded **71 distinct traces**, 80 rows including repeats and 250,405 estimated target tokens against a budget of 250,000. A and Random matched their original files byte for byte. All three sets passed the 60-trace minimum. This amendment applies to B only. The sequential B2 adapter retains its cap of three.

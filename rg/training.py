@@ -11,7 +11,7 @@ def build(name, labels, groups, prompts, budget, seed=0):
     kind = {"D": "R", "B2": "B"}.get(name, name)
     candidates = [r for r in labels if groups[r["id"]] != "never"]
     selected = sftdata.build(candidates, groups, kind, budget, seed,
-                             max_per_problem=4 if name == "D" else 3)
+                             max_per_problem=4 if name in ("B", "D") else 3)
     if not selected:
         raise ValueError(f"no eligible training traces for {name}")
     origins = defaultdict(list)

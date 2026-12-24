@@ -191,6 +191,22 @@ def test_pipeline(experiment, capsys, monkeypatch):
     assert run.run_stage("S13")  # completed stage is idempotent
 
 
+def test_s6_b_uses_four_shortest_distinct_candidates_before_repeating(tmp_path, monkeypatch):
+    from rg import training
+
+    monkeypatch.chdir(tmp_path)
+    labels = [dict(id="q", sample=i, label="solved", text=str(i), n_tokens=i + 1,
+                   n_wrong_before=0) for i in range(5)]
+    labels.append(dict(id="q", sample=5, label="not_found", text="x", n_tokens=1,
+                       n_wrong_before=0))
+    for name, cap in (("B", 4), ("B2", 3), ("R", 3), ("D", 4)):
+        info = training.build(name, labels, {"q": "sometimes"}, {"q": "prompt"}, 100)
+        assert info["traces"] == cap and info["rows"] > cap
+        if name in ("B", "B2"):
+            targets = {r["target"] for r in rows(training.TRAIN / f"{name}.jsonl")}
+            assert targets == {str(i) for i in range(cap)}
+
+
 def test_write_once_and_capacity_at_level_one(experiment):
     data.prepare(experiment)
     for split in ("pool", "val", "extra", "test"):
