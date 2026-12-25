@@ -1,6 +1,6 @@
-# Partial experiment results
+# S3–S6 selection history
 
-This snapshot covers the BoxNet diagnosis, human audit, planted-label simulation and initial training data selection. Model comparisons for H2–H4 are pending.
+This historical snapshot covers the BoxNet diagnosis, human audit, planted-label simulation and training data selection. The [final report](results.md) includes all model comparisons through S13.
 
 ## BoxNet diagnosis (S3)
 

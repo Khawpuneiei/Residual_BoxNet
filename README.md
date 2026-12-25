@@ -1,22 +1,30 @@
-# Residual Growth on BoxNet: which failures can a model still learn from?
+# Which BoxNet failures can a reasoning model still learn from?
 
-**S0–S6 complete.** Human review passed. All three training sets cleared the minimum of 60 distinct traces after a change to B's selection rule. [Partial results](reports/partial-results.md)
+**All 14 stages passed.** Adapter A raised held-out BoxNet accuracy from **49.83% to 77.83%** and used **49.4% fewer tokens per correct answer**. Distill reached 77.33% and Sequential reached 76.33%. The paired comparisons do not establish a winner among those three.
 
-This small project groups problems by *how* a reasoning model fails, then uses the groups to choose training data and to grow LoRA adapters. BoxNet, a box-moving puzzle, is a useful test case: a simulator can check every plan the model writes while it thinks, so we can see when it found a correct plan and then lost it. No LLM judge is used. GSM8K measures the effect of wrong training answers and checks that math ability is kept.
+[Full report](reports/results.md) · [Aggregate results (JSON)](reports/results.json) · [Selection history](reports/partial-results.md)
 
-## Results so far
+Residual Growth groups problems by *how* a reasoning model fails, then uses the groups to choose training data for LoRA adapters. In BoxNet, a box-moving puzzle, a simulator can check the plans the model writes while it thinks. This lets us detect when the model finds a correct plan and then loses it. GSM8K tests how selection handles planted errors and whether math accuracy changes after training.
 
-| Experiment | Observed result |
-|---|---|
-| BoxNet diagnosis, S3 | 1,831 of 3,200 traces correct (57.22%) across 400 level-1 puzzles |
-| Human audit, S4 | The reviewer agreed with 40/40 flagged examples and 10/10 random examples |
-| GSM8K base model, S5 | 2,020 of 2,400 traces correct (84.17%) across 300 training examples |
-| H1 planted-label simulation, S5 | Planted errors made up 0.24% of trace-selected examples on average, compared with 16.85% for high loss |
-| Training sets, S6 | A had 91 distinct traces, B had 71 and Random had 161 |
+## Held-out results
 
-Across 1,000 error placements on the fixed GSM8K examples, H1 met its criterion. Trace selection chose 43.31 examples per placement on average, while high loss chose 60. The intervals cover placement uncertainty only. The BoxNet run was flagged as low-data because only 19 puzzles fell in the sometimes group.
+Each model was evaluated on the same 150 level-1 BoxNet puzzles with four draws per puzzle and 100 GSM8K test questions with two draws per question. Accuracy counts individual answers. Token costs include failed attempts. Changes are in percentage points (pp) relative to the first Base run.
 
-The original limit of three traces per puzzle yielded only 55 distinct traces for B. Before training, the project owner approved a limit of four for B, keeping its target budget at 250,000 tokens. H2–H4 await evaluation. [Selection details](reports/partial-results.md#approved-change-before-training)
+| Model | BoxNet correct | Accuracy | Change vs Base (pp) | Tokens per correct | GSM8K |
+|---|---:|---:|---:|---:|---:|
+| Base | 299/600 | 49.83% | — | 7,166 | 84.5% |
+| Base, second seed | 311/600 | 51.83% | +2.00 | 6,856 | 82.5% |
+| **A** | **467/600** | **77.83%** | **+28.00** | **3,625** | 85.5% |
+| B | 274/600 | 45.67% | −4.17 | 7,957 | 82.0% |
+| Random | 297/600 | 49.50% | −0.33 | 7,189 | 83.0% |
+| Soup | 455/600 | 75.83% | +26.00 | 3,657 | 83.0% |
+| Router | 429/600 | 71.50% | +21.67 | 4,260 | 84.0% |
+| Distill | 464/600 | 77.33% | +27.50 | 3,783 | 85.5% |
+| Sequential | 458/600 | 76.33% | +26.50 | 3,941 | 84.0% |
+
+**Where A improved.** Base found a correct plan and then lost it on 214 of 600 draws. A did so on 30. Its accuracy gain was 28.00 percentage points (95% paired interval +23.00 to +33.00). B alone showed no clear benefit. Only 19 training puzzles qualified for B, even after expanding the pool to 400 puzzles. The [approved change](reports/partial-results.md#approved-change-before-training) from three to four traces per puzzle raised B's distinct training targets from 55 to 71.
+
+**Hypotheses.** H1, H2 and H3 met their criteria. In the planted-label simulation, trace selection picked 0.24% incorrect labels on average versus 16.85% for high loss. A used 0.506 times as many tokens per correct answer as Base. Soup beat Random by 26.33 percentage points. For exploratory H4, Router trailed Soup by 4.33 points, with a 95% interval spanning zero. [See the intervals and limitations](reports/results.md).
 
 ## Questions
 
@@ -38,7 +46,7 @@ The original limit of three traces per puzzle yielded only 55 distinct traces fo
 
 ## How problems are grouped
 
-Each problem is sampled 8 times. Rules are applied in this order:
+The initial diagnosis uses eight samples per puzzle and applies the rules in table order.
 
 | Group | Rule | Use |
 |---|---|---|
@@ -50,7 +58,7 @@ Each problem is sampled 8 times. Rules are applied in this order:
 
 ## Models
 
-Only the base model has been evaluated so far. The adapters and routing methods below are planned for later stages.
+The experiment used one base model, a second sampling seed for the baseline, and seven trained or combined variants.
 
 | Model | Training data | Role |
 |---|---|---|
@@ -63,13 +71,13 @@ Only the base model has been evaluated so far. The adapters and routing methods 
 | Distill | Answers from A and B as teachers | One student adapter |
 | Sequential | New errors, measured after A is merged into the base model | Second growth round |
 
-The single-GPU runner targets an RTX 3060 with 12 GB. An optional [two-GPU launcher](RUNBOOK.md#two-gpu-execution) runs independent work concurrently.
+The completed run used two 12 GB RTX 3060s. The [two-GPU launcher](RUNBOOK.md#two-gpu-execution) ran independent jobs concurrently in S7, S8, S9 and S11. Steps that depend on earlier outputs ran in sequence.
 
 ## Data
 
-- **BoxNet:** generated by this repository at 6 difficulty levels. A calibration stage picks the level. The splits are 200 puzzles for diagnosis (200 more if needed), 50 for validation and 150 for testing, with no puzzle in more than one split.
-- **[GSM8K](https://huggingface.co/datasets/openai/gsm8k):** 300 training problems for the wrong-answer test and 100 test problems for retention.
-- **Human check:** 50 traces, 40 suspicious and 10 random, are reviewed by a person before any training.
+- **BoxNet** puzzles are generated at six difficulty levels. Calibration selects a level. The splits contain 200 puzzles for diagnosis (200 more if needed), 50 for validation and 150 for testing. The splits are disjoint.
+- **[GSM8K](https://huggingface.co/datasets/openai/gsm8k)** supplies 300 training problems for the planted-label test and 100 test problems for retention.
+- **Human review** covers 40 flagged traces and 10 random traces before adapter training.
 
 ## Experiments
 
@@ -79,7 +87,7 @@ The single-GPU runner targets an RTX 3060 with 12 GB. An optional [two-GPU launc
 | S2 | Calibrate difficulty | Puzzle level |
 | S3 | Sample each puzzle 8 times and group the failures | Group counts, time estimate |
 | S4 | Human review of 50 traces | Agreement with the automatic labels |
-| S5 | Plant wrong answers in GSM8K and compare four selection rules: random, currently wrong, high loss, trace | Share of wrong answers picked |
+| S5 | Plant wrong answers in GSM8K and compare random, currently wrong, high-loss and trace-based selection | Share of wrong answers picked |
 | S6 to S8 | Build the data, train A, B and Random, choose the soup weight on validation | Adapters |
 | S9 | Open the test split for the first time | Accuracy, newly solved and newly broken problems, tokens per correct answer, GSM8K retention |
 | S10 | Train the router and compare it with a best-in-hindsight oracle | Router accuracy |
@@ -91,7 +99,7 @@ Each stage ends with a fixed pass, fail or stop rule. See the [runner guide](RUN
 
 ## Limits
 
-- This is one small model, one training seed and one puzzle family, so the results will be a case study.
+- This case study covers one small model, one training seed and one puzzle family.
 - The groups are a guess about what is learnable. Problems in *never* are left out, not shown to be unlearnable.
 - The checker only sees plans that the model writes out in full.
 - H1 simulates repeated positions of incorrect answers within the same problem set, so its interval does not include uncertainty from resampling problems. H2 and H3 use paired bootstrap at the problem level.
@@ -99,7 +107,7 @@ Each stage ends with a fixed pass, fail or stop rule. See the [runner guide](RUN
 
 ## Run the tests on CPU
 
-Use Python 3.12 or 3.13 from the repository root. On Windows, run:
+Run these Windows commands from the repository root with Python 3.12 or 3.13.
 
 ```powershell
 python -m venv .venv
@@ -137,7 +145,7 @@ python tools/dual_gpu.py check --devices 0,1
 python tools/dual_gpu.py run --devices 0,1
 ```
 
-`requirements.lock` was resolved for Linux x86-64 with uv; the generation command is at the top of the file. `data/`, `runs/`, caches and model weights are excluded from Git.
+`requirements.lock` was resolved for Linux x86-64 with uv. The generation command is at the top of the file. `data/`, `runs/`, caches and model weights are excluded from Git.
 
 ## Code map
 
@@ -150,12 +158,12 @@ python tools/dual_gpu.py run --devices 0,1
 
 ## References
 
-BoxNet rules, reimplemented here:
+### Sources for the BoxNet rules
 
 - Chen et al. [CodeSteer: Symbolic-Augmented Language Models via Code/Text Guidance](https://arxiv.org/abs/2502.04350) (SymBench)
 - Chen et al. [R1-Code-Interpreter: LLMs Reason with Code via Supervised and Multi-stage Reinforcement Learning](https://arxiv.org/abs/2505.21668)
 
-Related work:
+### Related work
 
 - Anantha et al. [BoostLoRA: Growing Effective Rank by Boosting Adapters](https://arxiv.org/abs/2604.27308), for training on remaining errors
 - Wang et al. [ROM: Real-time Overthinking Mitigation via Streaming Detection and Intervention](https://arxiv.org/abs/2603.22016), for learning when to stop

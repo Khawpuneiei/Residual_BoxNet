@@ -1,0 +1,1098 @@
+{
+  "verdicts": {
+    "H1": "supported",
+    "H2": "supported",
+    "H3": "supported"
+  },
+  "arms": {
+    "base": {
+      "acc": 0.49833333333333335,
+      "tokens_per_trace": 3571.241666666667,
+      "tokens_per_correct": 7166.371237458194,
+      "traces": 600,
+      "puzzles": 150,
+      "final_rate": 0.5466666666666666,
+      "lost_rate": 0.3566666666666667,
+      "limit_rate": 0.455,
+      "correct": 299,
+      "tok_s": 532,
+      "newly_solved": 0,
+      "newly_broken": 0,
+      "acc_diff": 0.0,
+      "acc_ci": [
+        0.0,
+        0.0
+      ],
+      "tpc_ratio": 1.0,
+      "tpc_ci": [
+        1.0,
+        1.0
+      ],
+      "retention": 0.845
+    },
+    "base2": {
+      "acc": 0.5183333333333333,
+      "tokens_per_trace": 3553.9183333333335,
+      "tokens_per_correct": 6856.434083601286,
+      "traces": 600,
+      "puzzles": 150,
+      "final_rate": 0.5766666666666667,
+      "lost_rate": 0.36,
+      "limit_rate": 0.425,
+      "correct": 311,
+      "tok_s": 566,
+      "newly_solved": 17,
+      "newly_broken": 18,
+      "acc_diff": 0.02,
+      "acc_ci": [
+        -0.02666666666666667,
+        0.06666666666666667
+      ],
+      "tpc_ratio": 0.9567511724431906,
+      "tpc_ci": [
+        0.8624791297359583,
+        1.0601831734931
+      ],
+      "retention": 0.825
+    },
+    "A": {
+      "acc": 0.7783333333333333,
+      "tokens_per_trace": 2821.3533333333335,
+      "tokens_per_correct": 3624.865096359743,
+      "traces": 600,
+      "puzzles": 150,
+      "final_rate": 0.9216666666666666,
+      "lost_rate": 0.05,
+      "limit_rate": 0.07833333333333334,
+      "correct": 467,
+      "tok_s": 561,
+      "newly_solved": 60,
+      "newly_broken": 2,
+      "acc_diff": 0.28,
+      "acc_ci": [
+        0.23,
+        0.33
+      ],
+      "tpc_ratio": 0.5058159808150589,
+      "tpc_ci": [
+        0.4542646920932389,
+        0.5583258837265516
+      ],
+      "retention": 0.855
+    },
+    "B": {
+      "acc": 0.45666666666666667,
+      "tokens_per_trace": 3633.6916666666666,
+      "tokens_per_correct": 7956.989051094891,
+      "traces": 600,
+      "puzzles": 150,
+      "final_rate": 0.5,
+      "lost_rate": 0.4033333333333333,
+      "limit_rate": 0.5016666666666667,
+      "correct": 274,
+      "tok_s": 493,
+      "newly_solved": 11,
+      "newly_broken": 13,
+      "acc_diff": -0.041666666666666664,
+      "acc_ci": [
+        -0.08833333333333333,
+        0.005
+      ],
+      "tpc_ratio": 1.1103233125161287,
+      "tpc_ci": [
+        1.0005494270233612,
+        1.2352141269721497
+      ],
+      "retention": 0.82
+    },
+    "R": {
+      "acc": 0.495,
+      "tokens_per_trace": 3558.3616666666667,
+      "tokens_per_correct": 7188.609427609427,
+      "traces": 600,
+      "puzzles": 150,
+      "final_rate": 0.5616666666666666,
+      "lost_rate": 0.36,
+      "limit_rate": 0.43833333333333335,
+      "correct": 297,
+      "tok_s": 530,
+      "newly_solved": 18,
+      "newly_broken": 19,
+      "acc_diff": -0.0033333333333333335,
+      "acc_ci": [
+        -0.051666666666666666,
+        0.045
+      ],
+      "tpc_ratio": 1.0031031311963015,
+      "tpc_ci": [
+        0.9036606004239307,
+        1.1179228004452442
+      ],
+      "retention": 0.83
+    },
+    "soup": {
+      "acc": 0.7583333333333333,
+      "tokens_per_trace": 2773.491666666667,
+      "tokens_per_correct": 3657.3516483516482,
+      "traces": 600,
+      "puzzles": 150,
+      "final_rate": 0.925,
+      "lost_rate": 0.058333333333333334,
+      "limit_rate": 0.075,
+      "correct": 455,
+      "tok_s": 528,
+      "newly_solved": 57,
+      "newly_broken": 5,
+      "acc_diff": 0.26,
+      "acc_ci": [
+        0.21166666666666667,
+        0.31
+      ],
+      "tpc_ratio": 0.5103491749401552,
+      "tpc_ci": [
+        0.45774402468234426,
+        0.5641149009919517
+      ],
+      "retention": 0.83
+    },
+    "router": {
+      "acc": 0.715,
+      "tokens_per_trace": 3046.2383333333332,
+      "tokens_per_correct": 4260.4731934731935,
+      "traces": 600,
+      "puzzles": 150,
+      "final_rate": 0.8433333333333334,
+      "lost_rate": 0.12666666666666668,
+      "limit_rate": 0.15666666666666668,
+      "correct": 429,
+      "newly_solved": 45,
+      "newly_broken": 2,
+      "acc_diff": 0.21666666666666667,
+      "acc_ci": [
+        0.16666666666666666,
+        0.27
+      ],
+      "tpc_ratio": 0.5945091389075624,
+      "tpc_ci": [
+        0.5294832371099214,
+        0.6593877918894676
+      ],
+      "retention": 0.84
+    },
+    "D": {
+      "acc": 0.7733333333333333,
+      "tokens_per_trace": 2925.7,
+      "tokens_per_correct": 3783.2327586206898,
+      "traces": 600,
+      "puzzles": 150,
+      "final_rate": 0.9,
+      "lost_rate": 0.065,
+      "limit_rate": 0.1,
+      "correct": 464,
+      "tok_s": 520,
+      "newly_solved": 66,
+      "newly_broken": 6,
+      "acc_diff": 0.275,
+      "acc_ci": [
+        0.22333333333333333,
+        0.325
+      ],
+      "tpc_ratio": 0.5279147051224417,
+      "tpc_ci": [
+        0.473398134827229,
+        0.5832145283045078
+      ],
+      "retention": 0.855
+    },
+    "sequential": {
+      "acc": 0.7633333333333333,
+      "tokens_per_trace": 3008.5733333333333,
+      "tokens_per_correct": 3941.362445414847,
+      "traces": 600,
+      "puzzles": 150,
+      "final_rate": 0.88,
+      "lost_rate": 0.075,
+      "limit_rate": 0.11833333333333333,
+      "correct": 458,
+      "tok_s": 558,
+      "newly_solved": 63,
+      "newly_broken": 8,
+      "acc_diff": 0.265,
+      "acc_ci": [
+        0.21333333333333335,
+        0.31833333333333336
+      ],
+      "tpc_ratio": 0.5499802221818458,
+      "tpc_ci": [
+        0.49152413535014094,
+        0.6107634420701702
+      ],
+      "retention": 0.84
+    }
+  },
+  "H3": {
+    "newly_solved": 59,
+    "newly_broken": 6,
+    "acc_diff": 0.2633333333333333,
+    "acc_ci": [
+      0.21333333333333335,
+      0.31333333333333335
+    ],
+    "tpc_ratio": 0.5087703936598348,
+    "tpc_ci": [
+      0.45613566068455946,
+      0.5632244262397303
+    ]
+  },
+  "stops": {
+    "base": {
+      "wrong": 0,
+      "stops": 1
+    },
+    "A": {
+      "wrong": 0,
+      "stops": 5
+    }
+  },
+  "oracle": {
+    "newly_solved": 61,
+    "newly_broken": 0,
+    "acc_diff": 0.305,
+    "acc_ci": [
+      0.26,
+      0.3516666666666667
+    ],
+    "tpc_ratio": 0.5225550738815082,
+    "tpc_ci": [
+      0.46622464938169145,
+      0.5790539721974763
+    ],
+    "acc": 0.8033333333333333,
+    "tokens_per_trace": 3008.3416666666667,
+    "tokens_per_correct": 3744.8236514522823,
+    "traces": 600,
+    "puzzles": 150,
+    "final_rate": 0.88,
+    "lost_rate": 0.08,
+    "limit_rate": 0.12,
+    "correct": 482
+  },
+  "run": {
+    "code_commit": "20020698bc8d07620022059446d9ed6f3ab48ffc",
+    "model": "Qwen/Qwen3-1.7B",
+    "level": 1,
+    "generation_limit": 4096,
+    "stage_gates": {
+      "S0": "PASS",
+      "S1": "PASS",
+      "S2": "PASS",
+      "S3": "PASS",
+      "S4": "PASS",
+      "S5": "PASS",
+      "S6": "PASS",
+      "S7": "PASS",
+      "S8": "PASS",
+      "S9": "PASS",
+      "S10": "PASS",
+      "S11": "PASS",
+      "S12": "PASS",
+      "S13": "PASS"
+    },
+    "cuts": [],
+    "generated_draws": 17096,
+    "bootstrap_replicates": 10000,
+    "bootstrap_seed": 0,
+    "boxnet_test_draws_per_puzzle": 4,
+    "gsm8k_test_draws_per_problem": 2,
+    "parallel_stages": [
+      "S7",
+      "S8",
+      "S9",
+      "S11"
+    ],
+    "rollout_files": 40
+  },
+  "smoke": {
+    "base": {
+      "acc": 0.0,
+      "tokens_per_trace": 4096.0,
+      "tokens_per_correct": 40960.0,
+      "traces": 10,
+      "puzzles": 5,
+      "final_rate": 0.0,
+      "lost_rate": 0.0,
+      "limit_rate": 1.0,
+      "correct": 0,
+      "tok_s": 383
+    },
+    "base_long": {
+      "acc": 0.1,
+      "tokens_per_trace": 5725.8,
+      "tokens_per_correct": 57258.0,
+      "traces": 10,
+      "puzzles": 5,
+      "final_rate": 0.5,
+      "lost_rate": 0.2,
+      "limit_rate": 0.5,
+      "correct": 1,
+      "tok_s": 318
+    }
+  },
+  "calibration": {
+    "1": {
+      "acc": 0.5,
+      "tokens_per_trace": 3335.725,
+      "tokens_per_correct": 6671.45,
+      "traces": 80,
+      "puzzles": 20,
+      "final_rate": 0.6,
+      "lost_rate": 0.35,
+      "limit_rate": 0.4,
+      "correct": 40,
+      "tok_s": 551
+    },
+    "2": {
+      "acc": 0.0875,
+      "tokens_per_trace": 4001.225,
+      "tokens_per_correct": 45728.28571428572,
+      "traces": 80,
+      "puzzles": 20,
+      "final_rate": 0.125,
+      "lost_rate": 0.3375,
+      "limit_rate": 0.875,
+      "correct": 7,
+      "tok_s": 487
+    },
+    "3": {
+      "acc": 0.025,
+      "tokens_per_trace": 4080.7625,
+      "tokens_per_correct": 163230.5,
+      "traces": 80,
+      "puzzles": 20,
+      "final_rate": 0.025,
+      "lost_rate": 0.1875,
+      "limit_rate": 0.975,
+      "correct": 2,
+      "tok_s": 502
+    },
+    "4": {
+      "acc": 0.0125,
+      "tokens_per_trace": 4095.475,
+      "tokens_per_correct": 327638.0,
+      "traces": 80,
+      "puzzles": 20,
+      "final_rate": 0.0125,
+      "lost_rate": 0.025,
+      "limit_rate": 0.9875,
+      "correct": 1,
+      "tok_s": 498
+    },
+    "5": {
+      "acc": 0.0,
+      "tokens_per_trace": 4096.0,
+      "tokens_per_correct": 327680.0,
+      "traces": 80,
+      "puzzles": 20,
+      "final_rate": 0.0,
+      "lost_rate": 0.0375,
+      "limit_rate": 1.0,
+      "correct": 0,
+      "tok_s": 499
+    },
+    "6": {
+      "acc": 0.0,
+      "tokens_per_trace": 4096.0,
+      "tokens_per_correct": 327680.0,
+      "traces": 80,
+      "puzzles": 20,
+      "final_rate": 0.0,
+      "lost_rate": 0.0125,
+      "limit_rate": 1.0,
+      "correct": 0,
+      "tok_s": 489
+    }
+  },
+  "diagnosis": {
+    "acc": 0.5721875,
+    "tokens_per_trace": 3393.9275,
+    "tokens_per_correct": 5931.495357728018,
+    "traces": 3200,
+    "puzzles": 400,
+    "final_rate": 0.6240625,
+    "lost_rate": 0.304375,
+    "limit_rate": 0.3771875,
+    "correct": 1831,
+    "parts": [
+      "pool",
+      "extra"
+    ],
+    "counts": {
+      "solved": 127,
+      "sometimes": 19,
+      "nearly": 250,
+      "never": 4
+    },
+    "tok_s": 539.991839052233
+  },
+  "audit": {
+    "agree_suspicious": 40,
+    "n_suspicious": 40,
+    "agree_random": 10,
+    "n_random": 10
+  },
+  "H1": {
+    "base": {
+      "acc": 0.8416666666666667,
+      "tokens_per_trace": 1711.0004166666668,
+      "tokens_per_correct": 2032.871782178218,
+      "traces": 2400,
+      "puzzles": 300,
+      "final_rate": 0.8970833333333333,
+      "lost_rate": 0.06125,
+      "limit_rate": 0.10333333333333333,
+      "correct": 2020,
+      "tok_s": 593
+    },
+    "placements": 1000,
+    "fraction_planted": 0.1,
+    "rules": {
+      "random": {
+        "n_picked": [
+          60.0,
+          60.0,
+          60.0
+        ],
+        "planted_share": [
+          0.09916666666666667,
+          0.03333333333333333,
+          0.16666666666666666
+        ],
+        "hard_recall": [
+          0.19987611408766154,
+          0.11106060606060605,
+          0.295161058383664
+        ]
+      },
+      "wrong_now": {
+        "n_picked": [
+          60.0,
+          60.0,
+          60.0
+        ],
+        "planted_share": [
+          0.4425166666666668,
+          0.3995833333333334,
+          0.48333333333333334
+        ],
+        "hard_recall": [
+          0.5815480064049628,
+          0.532258064516129,
+          0.6364028213166144
+        ]
+      },
+      "high_loss": {
+        "n_picked": [
+          60.0,
+          60.0,
+          60.0
+        ],
+        "planted_share": [
+          0.1685,
+          0.1,
+          0.25
+        ],
+        "hard_recall": [
+          0.0863488670765538,
+          0.05357142857142857,
+          0.10909090909090909
+        ]
+      },
+      "trace": {
+        "n_picked": [
+          43.312,
+          39.0,
+          47.0
+        ],
+        "planted_share": [
+          0.0023539717523023643,
+          0.0,
+          0.023255813953488372
+        ],
+        "hard_recall": [
+          0.7505973396131653,
+          0.7142857142857143,
+          0.7894736842105263
+        ]
+      }
+    }
+  },
+  "amendment": {
+    "B_old_cap": 3,
+    "B_new_cap": 4,
+    "B_original_selection": {
+      "traces": 55,
+      "puzzles": 19,
+      "rows": 82,
+      "tokens": 250735,
+      "budget": 250000
+    },
+    "B2_cap": 3,
+    "minimum_distinct_S6": 60
+  },
+  "training": {
+    "A": {
+      "selection": {
+        "traces": 91,
+        "puzzles": 77,
+        "rows": 91,
+        "tokens": 252633,
+        "budget": 250000
+      },
+      "rank": 16,
+      "fit": {
+        "steps": 12,
+        "planned": 12,
+        "dropped_too_long": 0,
+        "nan": false,
+        "first_loss": 0.2193493265658617,
+        "last_loss": 0.13886020705103874,
+        "vram_gb": 7.47
+      }
+    },
+    "B": {
+      "selection": {
+        "traces": 71,
+        "puzzles": 19,
+        "rows": 80,
+        "tokens": 250405,
+        "budget": 250000
+      },
+      "rank": 16,
+      "fit": {
+        "steps": 10,
+        "planned": 10,
+        "dropped_too_long": 0,
+        "nan": false,
+        "first_loss": 0.16852754540741444,
+        "last_loss": 0.1491425260901451,
+        "vram_gb": 7.11
+      }
+    },
+    "R": {
+      "selection": {
+        "traces": 161,
+        "puzzles": 139,
+        "rows": 161,
+        "tokens": 500611,
+        "budget": 500000
+      },
+      "rank": 32,
+      "fit": {
+        "steps": 21,
+        "planned": 21,
+        "dropped_too_long": 0,
+        "nan": false,
+        "first_loss": 0.17709978017956018,
+        "last_loss": 0.13856184389442205,
+        "vram_gb": 7.89
+      }
+    },
+    "D": {
+      "selection": {
+        "traces": 173,
+        "puzzles": 142,
+        "rows": 173,
+        "tokens": 501395,
+        "budget": 500000
+      },
+      "rank": 32,
+      "fit": {
+        "steps": 22,
+        "planned": 22,
+        "dropped_too_long": 0,
+        "nan": false,
+        "first_loss": 0.15081971138715744,
+        "last_loss": 0.09768909029662609,
+        "vram_gb": 7.58
+      }
+    },
+    "B2": {
+      "selection": {
+        "traces": 84,
+        "puzzles": 70,
+        "rows": 84,
+        "tokens": 252031,
+        "budget": 250000
+      },
+      "rank": 16,
+      "fit": {
+        "steps": 11,
+        "planned": 11,
+        "dropped_too_long": 0,
+        "nan": false,
+        "first_loss": 0.11352640856057405,
+        "last_loss": 0.10176466591656208,
+        "vram_gb": 6.74
+      }
+    }
+  },
+  "validation": {
+    "A": {
+      "acc": 0.84,
+      "tokens_per_trace": 2668.66,
+      "tokens_per_correct": 3176.9761904761904,
+      "traces": 200,
+      "puzzles": 50,
+      "final_rate": 0.945,
+      "lost_rate": 0.055,
+      "limit_rate": 0.055,
+      "correct": 168,
+      "tok_s": 506
+    },
+    "B": {
+      "acc": 0.515,
+      "tokens_per_trace": 3466.99,
+      "tokens_per_correct": 6732.019417475728,
+      "traces": 200,
+      "puzzles": 50,
+      "final_rate": 0.565,
+      "lost_rate": 0.355,
+      "limit_rate": 0.435,
+      "correct": 103,
+      "tok_s": 508
+    },
+    "R": {
+      "acc": 0.56,
+      "tokens_per_trace": 3377.57,
+      "tokens_per_correct": 6031.375,
+      "traces": 200,
+      "puzzles": 50,
+      "final_rate": 0.605,
+      "lost_rate": 0.3,
+      "limit_rate": 0.395,
+      "correct": 112,
+      "tok_s": 480
+    },
+    "base": {
+      "acc": 0.575,
+      "tokens_per_trace": 3380.13,
+      "tokens_per_correct": 5878.48695652174,
+      "traces": 200,
+      "puzzles": 50,
+      "final_rate": 0.655,
+      "lost_rate": 0.27,
+      "limit_rate": 0.345,
+      "correct": 115,
+      "tok_s": 517
+    },
+    "soup_0.5": {
+      "acc": 0.75,
+      "tokens_per_trace": 3105.44,
+      "tokens_per_correct": 4140.586666666667,
+      "traces": 200,
+      "puzzles": 50,
+      "final_rate": 0.83,
+      "lost_rate": 0.115,
+      "limit_rate": 0.17,
+      "correct": 150,
+      "tok_s": 491
+    },
+    "soup_0.7": {
+      "acc": 0.76,
+      "tokens_per_trace": 2910.9,
+      "tokens_per_correct": 3830.1315789473683,
+      "traces": 200,
+      "puzzles": 50,
+      "final_rate": 0.865,
+      "lost_rate": 0.13,
+      "limit_rate": 0.135,
+      "correct": 152,
+      "tok_s": 497
+    },
+    "soup_1.0": {
+      "acc": 0.83,
+      "tokens_per_trace": 2583.62,
+      "tokens_per_correct": 3112.7951807228915,
+      "traces": 200,
+      "puzzles": 50,
+      "final_rate": 0.945,
+      "lost_rate": 0.03,
+      "limit_rate": 0.055,
+      "correct": 166,
+      "tok_s": 513
+    },
+    "D": {
+      "acc": 0.77,
+      "tokens_per_trace": 2683.25,
+      "tokens_per_correct": 3484.7402597402597,
+      "traces": 200,
+      "puzzles": 50,
+      "final_rate": 0.95,
+      "lost_rate": 0.04,
+      "limit_rate": 0.05,
+      "correct": 154,
+      "tok_s": 512
+    },
+    "sequential": {
+      "acc": 0.815,
+      "tokens_per_trace": 2848.42,
+      "tokens_per_correct": 3494.993865030675,
+      "traces": 200,
+      "puzzles": 50,
+      "final_rate": 0.91,
+      "lost_rate": 0.055,
+      "limit_rate": 0.09,
+      "correct": 163,
+      "tok_s": 535
+    }
+  },
+  "selected_soup_weight_per_adapter": 1.0,
+  "retention": {
+    "base": {
+      "acc": 0.845,
+      "tokens_per_trace": 1743.135,
+      "tokens_per_correct": 2062.8816568047337,
+      "traces": 200,
+      "puzzles": 100,
+      "final_rate": 0.905,
+      "lost_rate": 0.035,
+      "limit_rate": 0.095,
+      "correct": 169,
+      "tok_s": 552
+    },
+    "base2": {
+      "acc": 0.825,
+      "tokens_per_trace": 1761.19,
+      "tokens_per_correct": 2134.775757575758,
+      "traces": 200,
+      "puzzles": 100,
+      "final_rate": 0.88,
+      "lost_rate": 0.045,
+      "limit_rate": 0.12,
+      "correct": 165,
+      "tok_s": 565
+    },
+    "A": {
+      "acc": 0.855,
+      "tokens_per_trace": 1477.655,
+      "tokens_per_correct": 1728.251461988304,
+      "traces": 200,
+      "puzzles": 100,
+      "final_rate": 0.925,
+      "lost_rate": 0.02,
+      "limit_rate": 0.075,
+      "correct": 171,
+      "tok_s": 519
+    },
+    "B": {
+      "acc": 0.82,
+      "tokens_per_trace": 1784.71,
+      "tokens_per_correct": 2176.4756097560976,
+      "traces": 200,
+      "puzzles": 100,
+      "final_rate": 0.89,
+      "lost_rate": 0.05,
+      "limit_rate": 0.11,
+      "correct": 164,
+      "tok_s": 487
+    },
+    "R": {
+      "acc": 0.83,
+      "tokens_per_trace": 1766.645,
+      "tokens_per_correct": 2128.487951807229,
+      "traces": 200,
+      "puzzles": 100,
+      "final_rate": 0.895,
+      "lost_rate": 0.035,
+      "limit_rate": 0.105,
+      "correct": 166,
+      "tok_s": 515
+    },
+    "soup": {
+      "acc": 0.83,
+      "tokens_per_trace": 1576.845,
+      "tokens_per_correct": 1899.813253012048,
+      "traces": 200,
+      "puzzles": 100,
+      "final_rate": 0.895,
+      "lost_rate": 0.06,
+      "limit_rate": 0.105,
+      "correct": 166,
+      "tok_s": 509
+    },
+    "router": {
+      "acc": 0.84,
+      "tokens_per_trace": 1723.245,
+      "tokens_per_correct": 2051.4821428571427,
+      "traces": 200,
+      "puzzles": 100,
+      "final_rate": 0.905,
+      "lost_rate": 0.03,
+      "limit_rate": 0.095,
+      "correct": 168
+    },
+    "D": {
+      "acc": 0.855,
+      "tokens_per_trace": 1513.505,
+      "tokens_per_correct": 1770.1812865497077,
+      "traces": 200,
+      "puzzles": 100,
+      "final_rate": 0.925,
+      "lost_rate": 0.015,
+      "limit_rate": 0.075,
+      "correct": 171,
+      "tok_s": 490
+    },
+    "sequential": {
+      "acc": 0.84,
+      "tokens_per_trace": 1541.29,
+      "tokens_per_correct": 1834.8690476190477,
+      "traces": 200,
+      "puzzles": 100,
+      "final_rate": 0.915,
+      "lost_rate": 0.04,
+      "limit_rate": 0.085,
+      "correct": 168,
+      "tok_s": 543
+    }
+  },
+  "test_failures": {
+    "base": {
+      "puzzles_with_lost_draw": 116,
+      "draw_counts": {
+        "lost_truncated": 184,
+        "solved": 299,
+        "not_found": 87,
+        "lost_overwritten": 30
+      }
+    },
+    "base2": {
+      "puzzles_with_lost_draw": 115,
+      "draw_counts": {
+        "solved": 311,
+        "lost_truncated": 203,
+        "not_found": 73,
+        "lost_overwritten": 13
+      }
+    },
+    "A": {
+      "puzzles_with_lost_draw": 27,
+      "draw_counts": {
+        "solved": 467,
+        "not_found": 103,
+        "lost_truncated": 16,
+        "lost_overwritten": 14
+      }
+    },
+    "B": {
+      "puzzles_with_lost_draw": 119,
+      "draw_counts": {
+        "lost_truncated": 219,
+        "solved": 274,
+        "not_found": 84,
+        "lost_overwritten": 23
+      }
+    },
+    "R": {
+      "puzzles_with_lost_draw": 116,
+      "draw_counts": {
+        "solved": 297,
+        "lost_truncated": 196,
+        "not_found": 87,
+        "lost_overwritten": 20
+      }
+    },
+    "soup": {
+      "puzzles_with_lost_draw": 30,
+      "draw_counts": {
+        "solved": 455,
+        "not_found": 110,
+        "lost_truncated": 21,
+        "lost_overwritten": 14
+      }
+    },
+    "router": {
+      "puzzles_with_lost_draw": 53,
+      "draw_counts": {
+        "solved": 429,
+        "not_found": 95,
+        "lost_truncated": 53,
+        "lost_overwritten": 23
+      }
+    },
+    "D": {
+      "puzzles_with_lost_draw": 35,
+      "draw_counts": {
+        "solved": 464,
+        "lost_overwritten": 15,
+        "not_found": 97,
+        "lost_truncated": 24
+      }
+    },
+    "sequential": {
+      "puzzles_with_lost_draw": 35,
+      "draw_counts": {
+        "solved": 458,
+        "lost_truncated": 31,
+        "lost_overwritten": 14,
+        "not_found": 97
+      }
+    }
+  },
+  "long_probe": {
+    "puzzles": 30,
+    "lost": 39,
+    "recovered": 35,
+    "generation_limit": 8192,
+    "metrics": {
+      "acc": 0.9,
+      "tokens_per_trace": 4119.091666666666,
+      "tokens_per_correct": 4576.768518518518,
+      "traces": 120,
+      "puzzles": 30,
+      "final_rate": 1.0,
+      "lost_rate": 0.025,
+      "limit_rate": 0.0,
+      "correct": 108,
+      "tok_s": 478
+    }
+  },
+  "router": {
+    "folds": [
+      0.675,
+      0.7341772151898734,
+      0.6329113924050633,
+      0.6455696202531646,
+      0.6835443037974683
+    ],
+    "cv_accuracy": 0.6742405063291139,
+    "majority_rate": 0.6313131313131313,
+    "counts": {
+      "base": 127,
+      "B": 19,
+      "A": 250
+    },
+    "test_choices": {
+      "A": 101,
+      "base": 42,
+      "B": 7
+    },
+    "retention_choices": {
+      "base": 81,
+      "A": 19
+    }
+  },
+  "oracle_retention": {
+    "acc": 0.88,
+    "tokens_per_trace": 1661.905,
+    "tokens_per_correct": 1888.528409090909,
+    "traces": 200,
+    "puzzles": 100,
+    "final_rate": 0.925,
+    "lost_rate": 0.02,
+    "limit_rate": 0.075,
+    "correct": 176
+  },
+  "exploratory": {
+    "router_vs_soup": {
+      "newly_solved": 18,
+      "newly_broken": 27,
+      "acc_diff": -0.043333333333333335,
+      "acc_ci": [
+        -0.09,
+        0.0016666666666666668
+      ],
+      "tpc_ratio": 1.164906632752519,
+      "tpc_ci": [
+        1.0736099473504965,
+        1.2671754860406665
+      ]
+    },
+    "soup_vs_A": {
+      "newly_solved": 15,
+      "newly_broken": 21,
+      "acc_diff": -0.02,
+      "acc_ci": [
+        -0.058333333333333334,
+        0.018333333333333333
+      ],
+      "tpc_ratio": 1.0089621409703025,
+      "tpc_ci": [
+        0.9478111580981347,
+        1.0744616829046674
+      ]
+    },
+    "D_vs_A": {
+      "newly_solved": 18,
+      "newly_broken": 16,
+      "acc_diff": -0.005,
+      "acc_ci": [
+        -0.04666666666666667,
+        0.03666666666666667
+      ],
+      "tpc_ratio": 1.0436892568553757,
+      "tpc_ci": [
+        0.9800676501908604,
+        1.1107730673435052
+      ]
+    },
+    "sequential_vs_A": {
+      "newly_solved": 15,
+      "newly_broken": 18,
+      "acc_diff": -0.015,
+      "acc_ci": [
+        -0.056666666666666664,
+        0.02666666666666667
+      ],
+      "tpc_ratio": 1.0873128628629367,
+      "tpc_ci": [
+        1.01854357367926,
+        1.1623696088897089
+      ]
+    }
+  },
+  "teachers": {
+    "A": {
+      "acc": 0.761,
+      "tokens_per_trace": 3026.709,
+      "tokens_per_correct": 3977.2785808147173,
+      "traces": 1000,
+      "puzzles": 250,
+      "final_rate": 0.897,
+      "lost_rate": 0.063,
+      "limit_rate": 0.104,
+      "correct": 761,
+      "tok_s": 521
+    },
+    "B": {
+      "acc": 0.5657894736842105,
+      "tokens_per_trace": 3543.934210526316,
+      "tokens_per_correct": 6263.697674418605,
+      "traces": 76,
+      "puzzles": 19,
+      "final_rate": 0.6710526315789473,
+      "lost_rate": 0.2894736842105263,
+      "limit_rate": 0.32894736842105265,
+      "correct": 43,
+      "tok_s": 515
+    }
+  },
+  "rediagnosis": {
+    "acc": 0.815625,
+    "tokens_per_trace": 2793.04375,
+    "tokens_per_correct": 3424.4214559386974,
+    "traces": 1600,
+    "puzzles": 400,
+    "final_rate": 0.91375,
+    "lost_rate": 0.059375,
+    "limit_rate": 0.08625,
+    "correct": 1305,
+    "tok_s": 565,
+    "counts": {
+      "sometimes": 101,
+      "never": 4,
+      "solved": 213,
+      "nearly": 82
+    }
+  }
+}

@@ -58,11 +58,11 @@ For a single stage, replace `run` with the stage name, such as `S7`. The existin
 | S3 | Freeze config and code; diagnose a 200 × 8 pool with G3, extend by another 200 problems if needed, and record the time estimate in `runs/S3/schedule.json` |
 | S4 | Create the audit sheet and wait for G4 |
 | S5 | While S4 is waiting, run 300 × 8 GSM8K planted examples, calculate loss for correct and incorrect answers, and simulate H1 |
-| S6 | After S4 and S5 pass, build A, B, and R with at least 60 distinct targets per set |
+| S6 | After S4 and S5 pass, build A, B, and R with at least 60 distinct targets per set. The [approved B limit](reports/partial-results.md#approved-change-before-training) is four traces per puzzle before budget repeats. A, R and B2 retain a limit of three |
 | S7 | Train A and B at rank 16 and R at rank 32; check G5 after each run |
 | S8 | Check G6 on validation for base, A, B, R, and an equally weighted soup. Choose a weight within 2 percentage points of the best accuracy that uses the fewest tokens per correct answer |
-| S9 | Open the test split and GSM8K retention set for the first time. Evaluate base, base2 with another seed, A, B, R, and soup; also evaluate base on 30 more problems with an 8192-token limit |
-| S10 | Train a router on the pool using existing S9 answers; compare it with an oracle that selects the best arm with hindsight |
+| S9 | Open the test split and GSM8K retention set for the first time. Evaluate base, base2 with another seed, A, B, R, and soup. Resample the first 30 test puzzles with an 8,192-token limit for base |
+| S10 | Train a router on pool prompts and group labels. Score its choices by reusing S9 answers and compare with an oracle that chooses the best arm in hindsight |
 | S11 | Have A answer nearly problems and B answer sometimes problems, then train D at rank 32. Check G5 and G6 before testing |
 | S12 | Combine A with base and evaluate on a new pool. Train B2 at rank 16 on a new sometimes round that was not never in the first round, merge the model, and check validation before testing |
 | S13 | Write the seven-part report from files in `runs` and deliver it for review |
@@ -107,4 +107,3 @@ When estimated runtime exceeds 30 hours, the system reduces work in this order: 
 | GPU stays above 85°C for 10 minutes | Pause for 10 minutes before continuing |
 
 Only adjust the three options listed in the table. Stop and escalate if no row matches the issue, or if the same issue persists after the prescribed fix. Do not edit STATUS by hand. When a rollout is interrupted, completed id/sample pairs are skipped and incomplete lines are regenerated. Regrouping requests can change the seeds of remaining samples compared with an uninterrupted run.
-
