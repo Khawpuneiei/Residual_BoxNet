@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="357" viewBox="0 0 920 357" role="img" aria-labelledby="title desc">
+<title id="title">What went wrong on Base and Adapter A?</title>
+<desc id="desc">Counts of unsuccessful draws by failure mode, with the same sample size for each model.</desc>
+<style>
+text {font-family: "Segoe UI", Helvetica, Arial, sans-serif; font-variant-numeric: tabular-nums}
+text, rect, circle {fill: currentColor} line {stroke: currentColor}
+text {paint-order: stroke; stroke-width: 4px; stroke-linejoin: round}
+text {stroke: #fbfcfe}
+.paper {color: #fbfcfe}
+.ink {color: #15283e}
+.muted {color: #475e75}
+.grid {color: #dce4ec}
+.axis {color: #8194a9}
+.band {color: #e5f5f1}
+.teal {color: #007e72}
+.blue {color: #4265bc}
+.rust {color: #c45b32}
+.slate {color: #627791}
+@media (prefers-color-scheme: dark) {
+text {stroke: #111820}
+.paper {color: #111820}
+.ink {color: #edf4fc}
+.muted {color: #b5c5d7}
+.grid {color: #304052}
+.axis {color: #8da3be}
+.band {color: #153431}
+.teal {color: #4ad6be}
+.blue {color: #87a8ff}
+.rust {color: #ffa479}
+.slate {color: #9eb1c9}
+}
+</style>
+<rect class="paper" x="0.00" y="0.00" width="920.00" height="357.00" rx="12"/>
+<text class="ink" x="24.00" y="38.48" text-anchor="start" font-size="22" font-weight="700">Failed draws out of 600</text>
+<text class="muted" x="63.00" y="303.44" text-anchor="end" font-size="16" font-weight="400">0</text>
+<line class="axis" x1="80.00" y1="298.00" x2="894.00" y2="298.00" stroke-width="1"/>
+<text class="muted" x="63.00" y="248.44" text-anchor="end" font-size="16" font-weight="400">50</text>
+<line class="grid" x1="80.00" y1="243.00" x2="894.00" y2="243.00" stroke-width="1"/>
+<text class="muted" x="63.00" y="193.44" text-anchor="end" font-size="16" font-weight="400">100</text>
+<line class="grid" x1="80.00" y1="188.00" x2="894.00" y2="188.00" stroke-width="1"/>
+<text class="muted" x="63.00" y="138.44" text-anchor="end" font-size="16" font-weight="400">150</text>
+<line class="grid" x1="80.00" y1="133.00" x2="894.00" y2="133.00" stroke-width="1"/>
+<text class="muted" x="63.00" y="83.44" text-anchor="end" font-size="16" font-weight="400">200</text>
+<line class="grid" x1="80.00" y1="78.00" x2="894.00" y2="78.00" stroke-width="1"/>
+<text class="ink" x="215.00" y="335.46" text-anchor="middle" font-size="19" font-weight="600">Lost to truncation</text>
+<rect class="slate" x="145.00" y="95.60" width="66.00" height="202.40" rx="3"/>
+<text class="ink" x="178.00" y="86.06" text-anchor="middle" font-size="19" font-weight="700">184</text>
+<rect class="teal" x="219.00" y="280.40" width="66.00" height="17.60" rx="3"/>
+<text class="ink" x="252.00" y="270.86" text-anchor="middle" font-size="19" font-weight="700">16</text>
+<text class="ink" x="486.00" y="335.46" text-anchor="middle" font-size="19" font-weight="600">Overwritten</text>
+<rect class="slate" x="416.00" y="265.00" width="66.00" height="33.00" rx="3"/>
+<text class="ink" x="449.00" y="255.46" text-anchor="middle" font-size="19" font-weight="700">30</text>
+<rect class="teal" x="490.00" y="282.60" width="66.00" height="15.40" rx="3"/>
+<text class="ink" x="523.00" y="273.06" text-anchor="middle" font-size="19" font-weight="700">14</text>
+<text class="ink" x="757.00" y="335.46" text-anchor="middle" font-size="19" font-weight="600">No correct plan found</text>
+<rect class="slate" x="687.00" y="202.30" width="66.00" height="95.70" rx="3"/>
+<text class="ink" x="720.00" y="192.76" text-anchor="middle" font-size="19" font-weight="700">87</text>
+<rect class="teal" x="761.00" y="184.70" width="66.00" height="113.30" rx="3"/>
+<text class="ink" x="794.00" y="175.16" text-anchor="middle" font-size="19" font-weight="700">103</text>
+<rect class="slate" x="650.00" y="23.00" width="16.00" height="16.00" rx="3"/>
+<text class="ink" x="675.00" y="37.46" text-anchor="start" font-size="19" font-weight="400">Base</text>
+<rect class="teal" x="758.00" y="23.00" width="16.00" height="16.00" rx="3"/>
+<text class="ink" x="783.00" y="37.46" text-anchor="start" font-size="19" font-weight="400">Adapter A</text>
+</svg>

@@ -1,14 +1,19 @@
-# Which BoxNet failures can a reasoning model still learn from?
+# Which BoxNet failures can a model learn from?
 
-**All 14 stages passed.** Adapter A raised held-out BoxNet accuracy from **49.83% to 77.83%** and used **49.4% fewer tokens per correct answer**. Distill reached 77.33% and Sequential reached 76.33%. The paired comparisons do not establish a winner among those three.
+**Adapter A raised BoxNet accuracy from 49.83% to 77.83% while using 49.4% fewer tokens per correct answer.** We trained this LoRA adapter on puzzles where Qwen3-1.7B often found the right answer and then lost it. Each training example ended with the first valid plan.
 
-[Full report](reports/results.md) · [Aggregate results (JSON)](reports/results.json) · [Selection history](reports/partial-results.md)
-
-Residual Growth groups problems by *how* a reasoning model fails, then uses the groups to choose training data for LoRA adapters. In BoxNet, a box-moving puzzle, a simulator can check the plans the model writes while it thinks. This lets us detect when the model finds a correct plan and then loses it. GSM8K tests how selection handles planted errors and whether math accuracy changes after training.
+All 14 stages passed. [Full report](reports/results.md) · [Aggregate results (JSON)](reports/results.json) · [Selection history](reports/partial-results.md)
 
 ## Held-out results
 
-Each model was evaluated on the same 150 level-1 BoxNet puzzles with four draws per puzzle and 100 GSM8K test questions with two draws per question. Accuracy counts individual answers. Token costs include failed attempts. Changes are in percentage points (pp) relative to the first Base run.
+Each row covers four attempts on each of 150 unseen level-1 puzzles. We divide all tokens generated across the 600 attempts, including failures, by the number of correct answers.
+
+![BoxNet accuracy and token cost for nine runs. Adapter A scored 77.83% at 3,625 tokens per correct answer. Base scored 49.83% at 7,166.](reports/figures/accuracy-and-cost.svg)
+
+<details>
+<summary>Exact scores, correct answers and GSM8K retention</summary>
+
+Changes are in percentage points (pp) relative to the first Base run. The retention check used 100 GSM8K test questions with two draws per question.
 
 | Model | BoxNet correct | Accuracy | Change vs Base (pp) | Tokens per correct | GSM8K |
 |---|---:|---:|---:|---:|---:|
@@ -22,9 +27,39 @@ Each model was evaluated on the same 150 level-1 BoxNet puzzles with four draws 
 | Distill | 464/600 | 77.33% | +27.50 | 3,783 | 85.5% |
 | Sequential | 458/600 | 76.33% | +26.50 | 3,941 | 84.0% |
 
-**Where A improved.** Base found a correct plan and then lost it on 214 of 600 draws. A did so on 30. Its accuracy gain was 28.00 percentage points (95% paired interval +23.00 to +33.00). B alone showed no clear benefit. Only 19 training puzzles qualified for B, even after expanding the pool to 400 puzzles. The [approved change](reports/partial-results.md#approved-change-before-training) from three to four traces per puzzle raised B's distinct training targets from 55 to 71.
+</details>
 
-**Hypotheses.** H1, H2 and H3 met their criteria. In the planted-label simulation, trace selection picked 0.24% incorrect labels on average versus 16.85% for high loss. A used 0.506 times as many tokens per correct answer as Base. Soup beat Random by 26.33 percentage points. For exploratory H4, Router trailed Soup by 4.33 points, with a 95% interval spanning zero. [See the intervals and limitations](reports/results.md).
+### Where did A improve?
+
+BoxNet is a box-moving puzzle. A simulator checks the plans the model writes as it reasons. Base wrote a valid plan but ended with a wrong or missing answer **214 times**. A did so **30 times**. Most of the reduction came from fewer truncated answers. Failures with no detectable correct plan rose from 87 to 103.
+
+![Base and A lost 184 and 16 correct plans to truncation, overwrote 30 and 14, and failed to produce a detectable correct plan on 87 and 103 draws.](reports/figures/failure-modes.svg)
+
+### Which models solved more puzzles consistently?
+
+A puzzle counts as solved when at least three of four attempts succeed. Distill crossed that threshold on 66 puzzles Base missed and fell below it on 6 that Base solved, a net gain of **60 puzzles**. A gained 60 and lost 2 for a net gain of **58**. This threshold explains why the puzzle ranking differs from accuracy across individual attempts.
+
+![Puzzles crossing the three-of-four success threshold relative to Base. Distill gained 60 net, A gained 58, Sequential gained 55 and Soup gained 52.](reports/figures/puzzle-changes.svg)
+
+### Which accuracy differences are clear?
+
+Each dot shows the first model's accuracy minus the second's in percentage points (pp). The lines span 95% paired bootstrap intervals from 10,000 resamples of whole puzzles. A line crossing zero leaves the direction of the difference uncertain.
+
+![Paired BoxNet accuracy differences. A gained 28.00 points over Base and Soup gained 26.33 over Random. The intervals comparing Soup, Distill and Sequential with A all span zero.](reports/figures/accuracy-differences.svg)
+
+- **H2** passed. A gained 28.00 pp over Base and used 0.506 times as many tokens per correct answer (95% interval 0.454–0.558).
+- **H3** passed. Soup beat Random by 26.33 pp. The comparison with A alone showed no clear benefit from adding B.
+- **H4** was exploratory. Router trailed Soup by 4.33 pp, with an interval spanning zero. The data also leave the ranking of A, Distill and Sequential uncertain.
+
+## Can reasoning traces help avoid incorrect labels?
+
+In each of 1,000 simulations, we replaced 30 labels in a fixed set of 300 GSM8K training examples. Rules near the **upper left** pick few planted errors and recover many hard, correctly labeled examples. Whiskers show the middle 95% of results as the error locations change.
+
+![GSM8K selection results. Trace selection averaged 0.24% planted errors and 75.06% recall of hard, clean examples. High-loss selection averaged 16.85% errors and 8.63% recall.](reports/figures/label-selection.svg)
+
+Trace selection picked 43.31 examples on average, compared with 60 for high loss. Its mean planted-error share was **0.24%** versus **16.85%** for high loss. Their placement intervals did not overlap, meeting H1. These intervals describe simulated error placements on this sample. [See the selection rules and limitations](reports/results.md#3-planted-errors-on-gsm8k).
+
+The [chart generator](tools/readme_charts.py) uses only the Python standard library. Run `python tools/readme_charts.py` from the repository root to rebuild all five figures from [the published aggregates](reports/results.json).
 
 ## Questions
 
@@ -46,7 +81,7 @@ Each model was evaluated on the same 150 level-1 BoxNet puzzles with four draws 
 
 ## How problems are grouped
 
-The initial diagnosis uses eight samples per puzzle and applies the rules in table order.
+Residual Growth groups puzzles by how a reasoning model fails, then uses the groups to select training data for LoRA adapters. The initial diagnosis uses eight samples per puzzle and applies the rules in table order.
 
 | Group | Rule | Use |
 |---|---|---|
@@ -55,6 +90,8 @@ The initial diagnosis uses eight samples per puzzle and applies the rules in tab
 | sometimes | At least one final answer is correct | Train B on correct, concise answers |
 | unclear | A correct plan is lost once, with no correct final answer | Exclude |
 | never | No answer is correct | Exclude from training |
+
+Only 19 puzzles qualified for B, even after expanding the pool to 400 puzzles. The [approved change](reports/partial-results.md#approved-change-before-training) from three to four traces per puzzle raised B's distinct training targets from 55 to 71. B alone showed no clear accuracy benefit over Base.
 
 ## Models
 

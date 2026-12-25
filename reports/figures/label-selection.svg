@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="412" viewBox="0 0 920 412" role="img" aria-labelledby="title desc">
+<title id="title">Selection quality on GSM8K</title>
+<desc id="desc">Lower error share and higher recall are better. Whiskers cover variation in error placement.</desc>
+<style>
+text {font-family: "Segoe UI", Helvetica, Arial, sans-serif; font-variant-numeric: tabular-nums}
+text, rect, circle {fill: currentColor} line {stroke: currentColor}
+text {paint-order: stroke; stroke-width: 4px; stroke-linejoin: round}
+text {stroke: #fbfcfe}
+.paper {color: #fbfcfe}
+.ink {color: #15283e}
+.muted {color: #475e75}
+.grid {color: #dce4ec}
+.axis {color: #8194a9}
+.band {color: #e5f5f1}
+.teal {color: #007e72}
+.blue {color: #4265bc}
+.rust {color: #c45b32}
+.slate {color: #627791}
+@media (prefers-color-scheme: dark) {
+text {stroke: #111820}
+.paper {color: #111820}
+.ink {color: #edf4fc}
+.muted {color: #b5c5d7}
+.grid {color: #304052}
+.axis {color: #8da3be}
+.band {color: #153431}
+.teal {color: #4ad6be}
+.blue {color: #87a8ff}
+.rust {color: #ffa479}
+.slate {color: #9eb1c9}
+}
+</style>
+<rect class="paper" x="0.00" y="0.00" width="920.00" height="412.00" rx="12"/>
+<text class="ink" x="24.00" y="38.48" text-anchor="start" font-size="22" font-weight="700">Recall of hard, clean examples</text>
+<text class="muted" x="894.00" y="37.12" text-anchor="end" font-size="18" font-weight="400">95% placement intervals</text>
+<line class="grid" x1="90.00" y1="66.00" x2="90.00" y2="336.00" stroke-width="1"/>
+<line class="grid" x1="90.00" y1="336.00" x2="880.00" y2="336.00" stroke-width="1"/>
+<text class="muted" x="90.00" y="363.44" text-anchor="middle" font-size="16" font-weight="400">0%</text>
+<text class="muted" x="74.00" y="341.44" text-anchor="end" font-size="16" font-weight="400">0%</text>
+<line class="grid" x1="248.00" y1="66.00" x2="248.00" y2="336.00" stroke-width="1"/>
+<line class="grid" x1="90.00" y1="282.00" x2="880.00" y2="282.00" stroke-width="1"/>
+<text class="muted" x="248.00" y="363.44" text-anchor="middle" font-size="16" font-weight="400">10%</text>
+<text class="muted" x="74.00" y="287.44" text-anchor="end" font-size="16" font-weight="400">20%</text>
+<line class="grid" x1="406.00" y1="66.00" x2="406.00" y2="336.00" stroke-width="1"/>
+<line class="grid" x1="90.00" y1="228.00" x2="880.00" y2="228.00" stroke-width="1"/>
+<text class="muted" x="406.00" y="363.44" text-anchor="middle" font-size="16" font-weight="400">20%</text>
+<text class="muted" x="74.00" y="233.44" text-anchor="end" font-size="16" font-weight="400">40%</text>
+<line class="grid" x1="564.00" y1="66.00" x2="564.00" y2="336.00" stroke-width="1"/>
+<line class="grid" x1="90.00" y1="174.00" x2="880.00" y2="174.00" stroke-width="1"/>
+<text class="muted" x="564.00" y="363.44" text-anchor="middle" font-size="16" font-weight="400">30%</text>
+<text class="muted" x="74.00" y="179.44" text-anchor="end" font-size="16" font-weight="400">60%</text>
+<line class="grid" x1="722.00" y1="66.00" x2="722.00" y2="336.00" stroke-width="1"/>
+<line class="grid" x1="90.00" y1="120.00" x2="880.00" y2="120.00" stroke-width="1"/>
+<text class="muted" x="722.00" y="363.44" text-anchor="middle" font-size="16" font-weight="400">40%</text>
+<text class="muted" x="74.00" y="125.44" text-anchor="end" font-size="16" font-weight="400">80%</text>
+<line class="grid" x1="880.00" y1="66.00" x2="880.00" y2="336.00" stroke-width="1"/>
+<line class="grid" x1="90.00" y1="66.00" x2="880.00" y2="66.00" stroke-width="1"/>
+<text class="muted" x="880.00" y="363.44" text-anchor="middle" font-size="16" font-weight="400">50%</text>
+<text class="muted" x="74.00" y="71.44" text-anchor="end" font-size="16" font-weight="400">100%</text>
+<text class="ink" x="485.00" y="396.80" text-anchor="middle" font-size="20" font-weight="600">Planted errors among selected examples</text>
+<line class="teal" x1="90.00" y1="133.34" x2="126.74" y2="133.34" stroke-width="3"/>
+<line class="teal" x1="90.00" y1="127.34" x2="90.00" y2="139.34" stroke-width="2"/>
+<line class="teal" x1="126.74" y1="127.34" x2="126.74" y2="139.34" stroke-width="2"/>
+<line class="teal" x1="93.72" y1="122.84" x2="93.72" y2="143.14" stroke-width="3"/>
+<line class="teal" x1="87.72" y1="122.84" x2="99.72" y2="122.84" stroke-width="2"/>
+<line class="teal" x1="87.72" y1="143.14" x2="99.72" y2="143.14" stroke-width="2"/>
+<circle class="teal" cx="93.72" cy="133.34" r="7"/>
+<text class="ink" x="147.72" y="126.14" text-anchor="start" font-size="20" font-weight="600">Trace</text>
+<line class="blue" x1="142.67" y1="282.03" x2="353.33" y2="282.03" stroke-width="3"/>
+<line class="blue" x1="142.67" y1="276.03" x2="142.67" y2="288.03" stroke-width="2"/>
+<line class="blue" x1="353.33" y1="276.03" x2="353.33" y2="288.03" stroke-width="2"/>
+<line class="blue" x1="246.68" y1="256.31" x2="246.68" y2="306.01" stroke-width="3"/>
+<line class="blue" x1="240.68" y1="256.31" x2="252.68" y2="256.31" stroke-width="2"/>
+<line class="blue" x1="240.68" y1="306.01" x2="252.68" y2="306.01" stroke-width="2"/>
+<circle class="blue" cx="246.68" cy="282.03" r="7"/>
+<text class="ink" x="228.68" y="248.83" text-anchor="end" font-size="20" font-weight="600">Random</text>
+<line class="blue" x1="248.00" y1="312.69" x2="485.00" y2="312.69" stroke-width="3"/>
+<line class="blue" x1="248.00" y1="306.69" x2="248.00" y2="318.69" stroke-width="2"/>
+<line class="blue" x1="485.00" y1="306.69" x2="485.00" y2="318.69" stroke-width="2"/>
+<line class="blue" x1="356.23" y1="306.55" x2="356.23" y2="321.54" stroke-width="3"/>
+<line class="blue" x1="350.23" y1="306.55" x2="362.23" y2="306.55" stroke-width="2"/>
+<line class="blue" x1="350.23" y1="321.54" x2="362.23" y2="321.54" stroke-width="2"/>
+<circle class="blue" cx="356.23" cy="312.69" r="7"/>
+<text class="ink" x="391.23" y="296.49" text-anchor="start" font-size="20" font-weight="600">High loss</text>
+<line class="blue" x1="721.34" y1="178.98" x2="853.67" y2="178.98" stroke-width="3"/>
+<line class="blue" x1="721.34" y1="172.98" x2="721.34" y2="184.98" stroke-width="2"/>
+<line class="blue" x1="853.67" y1="172.98" x2="853.67" y2="184.98" stroke-width="2"/>
+<line class="blue" x1="789.18" y1="164.17" x2="789.18" y2="192.29" stroke-width="3"/>
+<line class="blue" x1="783.18" y1="164.17" x2="795.18" y2="164.17" stroke-width="2"/>
+<line class="blue" x1="783.18" y1="192.29" x2="795.18" y2="192.29" stroke-width="2"/>
+<circle class="blue" cx="789.18" cy="178.98" r="7"/>
+<text class="ink" x="701.18" y="177.78" text-anchor="end" font-size="20" font-weight="600">Wrong current answer</text>
+</svg>

@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="393" viewBox="0 0 920 393" role="img" aria-labelledby="title desc">
+<title id="title">Paired differences in BoxNet accuracy</title>
+<desc id="desc">Each dot is the first model minus the second. Whiskers show 95% paired bootstrap intervals.</desc>
+<style>
+text {font-family: "Segoe UI", Helvetica, Arial, sans-serif; font-variant-numeric: tabular-nums}
+text, rect, circle {fill: currentColor} line {stroke: currentColor}
+text {paint-order: stroke; stroke-width: 4px; stroke-linejoin: round}
+text {stroke: #fbfcfe}
+.paper {color: #fbfcfe}
+.ink {color: #15283e}
+.muted {color: #475e75}
+.grid {color: #dce4ec}
+.axis {color: #8194a9}
+.band {color: #e5f5f1}
+.teal {color: #007e72}
+.blue {color: #4265bc}
+.rust {color: #c45b32}
+.slate {color: #627791}
+@media (prefers-color-scheme: dark) {
+text {stroke: #111820}
+.paper {color: #111820}
+.ink {color: #edf4fc}
+.muted {color: #b5c5d7}
+.grid {color: #304052}
+.axis {color: #8da3be}
+.band {color: #153431}
+.teal {color: #4ad6be}
+.blue {color: #87a8ff}
+.rust {color: #ffa479}
+.slate {color: #9eb1c9}
+}
+</style>
+<rect class="paper" x="0.00" y="0.00" width="920.00" height="393.00" rx="12"/>
+<text class="ink" x="24.00" y="38.14" text-anchor="start" font-size="21" font-weight="700">Comparison</text>
+<text class="ink" x="212.00" y="38.14" text-anchor="start" font-size="21" font-weight="700">Accuracy difference (pp)</text>
+<text class="ink" x="705.00" y="37.46" text-anchor="end" font-size="19" font-weight="700">Change</text>
+<text class="ink" x="894.00" y="37.46" text-anchor="end" font-size="19" font-weight="700">95% interval</text>
+<text class="muted" x="212.00" y="70.44" text-anchor="middle" font-size="16" font-weight="400">−10</text>
+<line class="grid" x1="212.00" y1="83.00" x2="212.00" y2="377.00" stroke-width="1"/>
+<text class="muted" x="302.00" y="70.44" text-anchor="middle" font-size="16" font-weight="400">0</text>
+<line class="axis" x1="302.00" y1="83.00" x2="302.00" y2="377.00" stroke-width="2"/>
+<text class="muted" x="392.00" y="70.44" text-anchor="middle" font-size="16" font-weight="400">10</text>
+<line class="grid" x1="392.00" y1="83.00" x2="392.00" y2="377.00" stroke-width="1"/>
+<text class="muted" x="482.00" y="70.44" text-anchor="middle" font-size="16" font-weight="400">20</text>
+<line class="grid" x1="482.00" y1="83.00" x2="482.00" y2="377.00" stroke-width="1"/>
+<text class="muted" x="572.00" y="70.44" text-anchor="middle" font-size="16" font-weight="400">30</text>
+<line class="grid" x1="572.00" y1="83.00" x2="572.00" y2="377.00" stroke-width="1"/>
+<text class="ink" x="24.00" y="111.46" text-anchor="start" font-size="19" font-weight="500">A vs Base</text>
+<line class="blue" x1="509.00" y1="105.00" x2="599.00" y2="105.00" stroke-width="3"/>
+<line class="blue" x1="509.00" y1="99.00" x2="509.00" y2="111.00" stroke-width="2"/>
+<line class="blue" x1="599.00" y1="99.00" x2="599.00" y2="111.00" stroke-width="2"/>
+<circle class="blue" cx="554.00" cy="105.00" r="7"/>
+<text class="ink" x="705.00" y="111.46" text-anchor="end" font-size="19" font-weight="700">+28.00</text>
+<text class="muted" x="894.00" y="110.78" text-anchor="end" font-size="17" font-weight="400">+23.00 to +33.00</text>
+<text class="ink" x="24.00" y="153.46" text-anchor="start" font-size="19" font-weight="500">B vs Base</text>
+<line class="blue" x1="222.50" y1="147.00" x2="306.50" y2="147.00" stroke-width="3"/>
+<line class="blue" x1="222.50" y1="141.00" x2="222.50" y2="153.00" stroke-width="2"/>
+<line class="blue" x1="306.50" y1="141.00" x2="306.50" y2="153.00" stroke-width="2"/>
+<circle class="blue" cx="264.50" cy="147.00" r="7"/>
+<text class="ink" x="705.00" y="153.46" text-anchor="end" font-size="19" font-weight="700">−4.17</text>
+<text class="muted" x="894.00" y="152.78" text-anchor="end" font-size="17" font-weight="400">−8.83 to +0.50</text>
+<text class="ink" x="24.00" y="195.46" text-anchor="start" font-size="19" font-weight="500">Soup vs Random</text>
+<line class="blue" x1="494.00" y1="189.00" x2="584.00" y2="189.00" stroke-width="3"/>
+<line class="blue" x1="494.00" y1="183.00" x2="494.00" y2="195.00" stroke-width="2"/>
+<line class="blue" x1="584.00" y1="183.00" x2="584.00" y2="195.00" stroke-width="2"/>
+<circle class="blue" cx="539.00" cy="189.00" r="7"/>
+<text class="ink" x="705.00" y="195.46" text-anchor="end" font-size="19" font-weight="700">+26.33</text>
+<text class="muted" x="894.00" y="194.78" text-anchor="end" font-size="17" font-weight="400">+21.33 to +31.33</text>
+<text class="ink" x="24.00" y="237.46" text-anchor="start" font-size="19" font-weight="500">Router vs Soup</text>
+<line class="blue" x1="221.00" y1="231.00" x2="303.50" y2="231.00" stroke-width="3"/>
+<line class="blue" x1="221.00" y1="225.00" x2="221.00" y2="237.00" stroke-width="2"/>
+<line class="blue" x1="303.50" y1="225.00" x2="303.50" y2="237.00" stroke-width="2"/>
+<circle class="blue" cx="263.00" cy="231.00" r="7"/>
+<text class="ink" x="705.00" y="237.46" text-anchor="end" font-size="19" font-weight="700">−4.33</text>
+<text class="muted" x="894.00" y="236.78" text-anchor="end" font-size="17" font-weight="400">−9.00 to +0.17</text>
+<text class="ink" x="24.00" y="279.46" text-anchor="start" font-size="19" font-weight="500">Soup vs A</text>
+<line class="blue" x1="249.50" y1="273.00" x2="318.50" y2="273.00" stroke-width="3"/>
+<line class="blue" x1="249.50" y1="267.00" x2="249.50" y2="279.00" stroke-width="2"/>
+<line class="blue" x1="318.50" y1="267.00" x2="318.50" y2="279.00" stroke-width="2"/>
+<circle class="blue" cx="284.00" cy="273.00" r="7"/>
+<text class="ink" x="705.00" y="279.46" text-anchor="end" font-size="19" font-weight="700">−2.00</text>
+<text class="muted" x="894.00" y="278.78" text-anchor="end" font-size="17" font-weight="400">−5.83 to +1.83</text>
+<text class="ink" x="24.00" y="321.46" text-anchor="start" font-size="19" font-weight="500">Distill vs A</text>
+<line class="blue" x1="260.00" y1="315.00" x2="335.00" y2="315.00" stroke-width="3"/>
+<line class="blue" x1="260.00" y1="309.00" x2="260.00" y2="321.00" stroke-width="2"/>
+<line class="blue" x1="335.00" y1="309.00" x2="335.00" y2="321.00" stroke-width="2"/>
+<circle class="blue" cx="297.50" cy="315.00" r="7"/>
+<text class="ink" x="705.00" y="321.46" text-anchor="end" font-size="19" font-weight="700">−0.50</text>
+<text class="muted" x="894.00" y="320.78" text-anchor="end" font-size="17" font-weight="400">−4.67 to +3.67</text>
+<text class="ink" x="24.00" y="363.46" text-anchor="start" font-size="19" font-weight="500">Sequential vs A</text>
+<line class="blue" x1="251.00" y1="357.00" x2="326.00" y2="357.00" stroke-width="3"/>
+<line class="blue" x1="251.00" y1="351.00" x2="251.00" y2="363.00" stroke-width="2"/>
+<line class="blue" x1="326.00" y1="351.00" x2="326.00" y2="363.00" stroke-width="2"/>
+<circle class="blue" cx="288.50" cy="357.00" r="7"/>
+<text class="ink" x="705.00" y="363.46" text-anchor="end" font-size="19" font-weight="700">−1.50</text>
+<text class="muted" x="894.00" y="362.78" text-anchor="end" font-size="17" font-weight="400">−5.67 to +2.67</text>
+</svg>

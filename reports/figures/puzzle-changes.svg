@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="412" viewBox="0 0 920 412" role="img" aria-labelledby="title desc">
+<title id="title">Puzzle outcomes compared with Base</title>
+<desc id="desc">Left bars count newly broken puzzles. Right bars count newly solved puzzles.</desc>
+<style>
+text {font-family: "Segoe UI", Helvetica, Arial, sans-serif; font-variant-numeric: tabular-nums}
+text, rect, circle {fill: currentColor} line {stroke: currentColor}
+text {paint-order: stroke; stroke-width: 4px; stroke-linejoin: round}
+text {stroke: #fbfcfe}
+.paper {color: #fbfcfe}
+.ink {color: #15283e}
+.muted {color: #475e75}
+.grid {color: #dce4ec}
+.axis {color: #8194a9}
+.band {color: #e5f5f1}
+.teal {color: #007e72}
+.blue {color: #4265bc}
+.rust {color: #c45b32}
+.slate {color: #627791}
+@media (prefers-color-scheme: dark) {
+text {stroke: #111820}
+.paper {color: #111820}
+.ink {color: #edf4fc}
+.muted {color: #b5c5d7}
+.grid {color: #304052}
+.axis {color: #8da3be}
+.band {color: #153431}
+.teal {color: #4ad6be}
+.blue {color: #87a8ff}
+.rust {color: #ffa479}
+.slate {color: #9eb1c9}
+}
+</style>
+<rect class="paper" x="0.00" y="0.00" width="920.00" height="412.00" rx="12"/>
+<text class="ink" x="24.00" y="38.48" text-anchor="start" font-size="22" font-weight="700">Model</text>
+<text class="ink" x="319.00" y="37.80" text-anchor="end" font-size="20" font-weight="700">Newly broken</text>
+<text class="ink" x="350.00" y="37.80" text-anchor="start" font-size="20" font-weight="700">Newly solved</text>
+<text class="ink" x="894.00" y="37.80" text-anchor="end" font-size="20" font-weight="700">Net</text>
+<text class="muted" x="198.00" y="70.44" text-anchor="middle" font-size="16" font-weight="400">20</text>
+<line class="grid" x1="198.00" y1="83.00" x2="198.00" y2="396.00" stroke-width="1"/>
+<text class="muted" x="266.00" y="70.44" text-anchor="middle" font-size="16" font-weight="400">10</text>
+<line class="grid" x1="266.00" y1="83.00" x2="266.00" y2="396.00" stroke-width="1"/>
+<text class="muted" x="334.00" y="70.44" text-anchor="middle" font-size="16" font-weight="400">0</text>
+<line class="axis" x1="334.00" y1="83.00" x2="334.00" y2="396.00" stroke-width="2"/>
+<text class="muted" x="402.00" y="70.44" text-anchor="middle" font-size="16" font-weight="400">10</text>
+<line class="grid" x1="402.00" y1="83.00" x2="402.00" y2="396.00" stroke-width="1"/>
+<text class="muted" x="470.00" y="70.44" text-anchor="middle" font-size="16" font-weight="400">20</text>
+<line class="grid" x1="470.00" y1="83.00" x2="470.00" y2="396.00" stroke-width="1"/>
+<text class="muted" x="538.00" y="70.44" text-anchor="middle" font-size="16" font-weight="400">30</text>
+<line class="grid" x1="538.00" y1="83.00" x2="538.00" y2="396.00" stroke-width="1"/>
+<text class="muted" x="606.00" y="70.44" text-anchor="middle" font-size="16" font-weight="400">40</text>
+<line class="grid" x1="606.00" y1="83.00" x2="606.00" y2="396.00" stroke-width="1"/>
+<text class="muted" x="674.00" y="70.44" text-anchor="middle" font-size="16" font-weight="400">50</text>
+<line class="grid" x1="674.00" y1="83.00" x2="674.00" y2="396.00" stroke-width="1"/>
+<text class="muted" x="742.00" y="70.44" text-anchor="middle" font-size="16" font-weight="400">60</text>
+<line class="grid" x1="742.00" y1="83.00" x2="742.00" y2="396.00" stroke-width="1"/>
+<text class="muted" x="810.00" y="70.44" text-anchor="middle" font-size="16" font-weight="400">70</text>
+<line class="grid" x1="810.00" y1="83.00" x2="810.00" y2="396.00" stroke-width="1"/>
+<text class="ink" x="24.00" y="109.46" text-anchor="start" font-size="19" font-weight="500">Adapter A</text>
+<rect class="rust" x="320.40" y="95.00" width="13.60" height="16.00" rx="0"/>
+<rect class="teal" x="334.00" y="95.00" width="408.00" height="16.00" rx="0"/>
+<text class="ink" x="311.40" y="109.12" text-anchor="end" font-size="18" font-weight="600">2</text>
+<text class="ink" x="751.00" y="109.12" text-anchor="start" font-size="18" font-weight="600">60</text>
+<text class="ink" x="894.00" y="109.46" text-anchor="end" font-size="19" font-weight="700">+58</text>
+<text class="ink" x="24.00" y="148.46" text-anchor="start" font-size="19" font-weight="500">Distill</text>
+<rect class="rust" x="293.20" y="134.00" width="40.80" height="16.00" rx="0"/>
+<rect class="teal" x="334.00" y="134.00" width="448.80" height="16.00" rx="0"/>
+<text class="ink" x="284.20" y="148.12" text-anchor="end" font-size="18" font-weight="600">6</text>
+<text class="ink" x="791.80" y="148.12" text-anchor="start" font-size="18" font-weight="600">66</text>
+<text class="ink" x="894.00" y="148.46" text-anchor="end" font-size="19" font-weight="700">+60</text>
+<text class="ink" x="24.00" y="187.46" text-anchor="start" font-size="19" font-weight="500">Sequential</text>
+<rect class="rust" x="279.60" y="173.00" width="54.40" height="16.00" rx="0"/>
+<rect class="teal" x="334.00" y="173.00" width="428.40" height="16.00" rx="0"/>
+<text class="ink" x="270.60" y="187.12" text-anchor="end" font-size="18" font-weight="600">8</text>
+<text class="ink" x="771.40" y="187.12" text-anchor="start" font-size="18" font-weight="600">63</text>
+<text class="ink" x="894.00" y="187.46" text-anchor="end" font-size="19" font-weight="700">+55</text>
+<text class="ink" x="24.00" y="226.46" text-anchor="start" font-size="19" font-weight="500">Soup</text>
+<rect class="rust" x="300.00" y="212.00" width="34.00" height="16.00" rx="0"/>
+<rect class="teal" x="334.00" y="212.00" width="387.60" height="16.00" rx="0"/>
+<text class="ink" x="291.00" y="226.12" text-anchor="end" font-size="18" font-weight="600">5</text>
+<text class="ink" x="730.60" y="226.12" text-anchor="start" font-size="18" font-weight="600">57</text>
+<text class="ink" x="894.00" y="226.46" text-anchor="end" font-size="19" font-weight="700">+52</text>
+<text class="ink" x="24.00" y="265.46" text-anchor="start" font-size="19" font-weight="500">Router</text>
+<rect class="rust" x="320.40" y="251.00" width="13.60" height="16.00" rx="0"/>
+<rect class="teal" x="334.00" y="251.00" width="306.00" height="16.00" rx="0"/>
+<text class="ink" x="311.40" y="265.12" text-anchor="end" font-size="18" font-weight="600">2</text>
+<text class="ink" x="649.00" y="265.12" text-anchor="start" font-size="18" font-weight="600">45</text>
+<text class="ink" x="894.00" y="265.46" text-anchor="end" font-size="19" font-weight="700">+43</text>
+<text class="ink" x="24.00" y="304.46" text-anchor="start" font-size="19" font-weight="500">Base (seed 2)</text>
+<rect class="rust" x="211.60" y="290.00" width="122.40" height="16.00" rx="0"/>
+<rect class="teal" x="334.00" y="290.00" width="115.60" height="16.00" rx="0"/>
+<text class="ink" x="202.60" y="304.12" text-anchor="end" font-size="18" font-weight="600">18</text>
+<text class="ink" x="458.60" y="304.12" text-anchor="start" font-size="18" font-weight="600">17</text>
+<text class="ink" x="894.00" y="304.46" text-anchor="end" font-size="19" font-weight="700">−1</text>
+<text class="ink" x="24.00" y="343.46" text-anchor="start" font-size="19" font-weight="500">Random</text>
+<rect class="rust" x="204.80" y="329.00" width="129.20" height="16.00" rx="0"/>
+<rect class="teal" x="334.00" y="329.00" width="122.40" height="16.00" rx="0"/>
+<text class="ink" x="195.80" y="343.12" text-anchor="end" font-size="18" font-weight="600">19</text>
+<text class="ink" x="465.40" y="343.12" text-anchor="start" font-size="18" font-weight="600">18</text>
+<text class="ink" x="894.00" y="343.46" text-anchor="end" font-size="19" font-weight="700">−1</text>
+<text class="ink" x="24.00" y="382.46" text-anchor="start" font-size="19" font-weight="500">Adapter B</text>
+<rect class="rust" x="245.60" y="368.00" width="88.40" height="16.00" rx="0"/>
+<rect class="teal" x="334.00" y="368.00" width="74.80" height="16.00" rx="0"/>
+<text class="ink" x="236.60" y="382.12" text-anchor="end" font-size="18" font-weight="600">13</text>
+<text class="ink" x="417.80" y="382.12" text-anchor="start" font-size="18" font-weight="600">11</text>
+<text class="ink" x="894.00" y="382.46" text-anchor="end" font-size="19" font-weight="700">−2</text>
+</svg>

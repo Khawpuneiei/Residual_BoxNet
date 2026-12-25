@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="451" viewBox="0 0 920 451" role="img" aria-labelledby="title desc">
+<title id="title">BoxNet accuracy and tokens per correct answer</title>
+<desc id="desc">Models ordered by held-out accuracy. Token cost includes failed attempts.</desc>
+<style>
+text {font-family: "Segoe UI", Helvetica, Arial, sans-serif; font-variant-numeric: tabular-nums}
+text, rect, circle {fill: currentColor} line {stroke: currentColor}
+text {paint-order: stroke; stroke-width: 4px; stroke-linejoin: round}
+text {stroke: #fbfcfe}
+.paper {color: #fbfcfe}
+.ink {color: #15283e}
+.muted {color: #475e75}
+.grid {color: #dce4ec}
+.axis {color: #8194a9}
+.band {color: #e5f5f1}
+.teal {color: #007e72}
+.blue {color: #4265bc}
+.rust {color: #c45b32}
+.slate {color: #627791}
+@media (prefers-color-scheme: dark) {
+text {stroke: #111820}
+.paper {color: #111820}
+.ink {color: #edf4fc}
+.muted {color: #b5c5d7}
+.grid {color: #304052}
+.axis {color: #8da3be}
+.band {color: #153431}
+.teal {color: #4ad6be}
+.blue {color: #87a8ff}
+.rust {color: #ffa479}
+.slate {color: #9eb1c9}
+}
+</style>
+<rect class="paper" x="0.00" y="0.00" width="920.00" height="451.00" rx="12"/>
+<text class="ink" x="24.00" y="38.48" text-anchor="start" font-size="22" font-weight="700">Model</text>
+<text class="ink" x="182.00" y="38.48" text-anchor="start" font-size="22" font-weight="700">BoxNet accuracy ↑</text>
+<text class="ink" x="570.00" y="38.48" text-anchor="start" font-size="22" font-weight="700">Tokens per correct answer ↓</text>
+<rect class="band" x="10.00" y="85.00" width="900.00" height="36.00" rx="6"/>
+<text class="muted" x="182.00" y="70.44" text-anchor="middle" font-size="16" font-weight="400">0%</text>
+<line class="grid" x1="182.00" y1="83.00" x2="182.00" y2="435.00" stroke-width="1"/>
+<text class="muted" x="570.00" y="70.44" text-anchor="middle" font-size="16" font-weight="400">0</text>
+<line class="grid" x1="570.00" y1="83.00" x2="570.00" y2="435.00" stroke-width="1"/>
+<text class="muted" x="248.25" y="70.44" text-anchor="middle" font-size="16" font-weight="400">25%</text>
+<line class="grid" x1="248.25" y1="83.00" x2="248.25" y2="435.00" stroke-width="1"/>
+<text class="muted" x="633.00" y="70.44" text-anchor="middle" font-size="16" font-weight="400">2,000</text>
+<line class="grid" x1="633.00" y1="83.00" x2="633.00" y2="435.00" stroke-width="1"/>
+<text class="muted" x="314.50" y="70.44" text-anchor="middle" font-size="16" font-weight="400">50%</text>
+<line class="grid" x1="314.50" y1="83.00" x2="314.50" y2="435.00" stroke-width="1"/>
+<text class="muted" x="696.00" y="70.44" text-anchor="middle" font-size="16" font-weight="400">4,000</text>
+<line class="grid" x1="696.00" y1="83.00" x2="696.00" y2="435.00" stroke-width="1"/>
+<text class="muted" x="380.75" y="70.44" text-anchor="middle" font-size="16" font-weight="400">75%</text>
+<line class="grid" x1="380.75" y1="83.00" x2="380.75" y2="435.00" stroke-width="1"/>
+<text class="muted" x="759.00" y="70.44" text-anchor="middle" font-size="16" font-weight="400">6,000</text>
+<line class="grid" x1="759.00" y1="83.00" x2="759.00" y2="435.00" stroke-width="1"/>
+<text class="muted" x="447.00" y="70.44" text-anchor="middle" font-size="16" font-weight="400">100%</text>
+<line class="grid" x1="447.00" y1="83.00" x2="447.00" y2="435.00" stroke-width="1"/>
+<text class="muted" x="822.00" y="70.44" text-anchor="middle" font-size="16" font-weight="400">8,000</text>
+<line class="grid" x1="822.00" y1="83.00" x2="822.00" y2="435.00" stroke-width="1"/>
+<text class="ink" x="24.00" y="109.46" text-anchor="start" font-size="19" font-weight="700">Adapter A</text>
+<rect class="teal" x="182.00" y="95.00" width="206.26" height="16.00" rx="3"/>
+<text class="ink" x="532.00" y="109.46" text-anchor="end" font-size="19" font-weight="700">77.83%</text>
+<rect class="blue" x="570.00" y="95.00" width="114.18" height="16.00" rx="3"/>
+<text class="ink" x="894.00" y="109.46" text-anchor="end" font-size="19" font-weight="700">3,625</text>
+<text class="ink" x="24.00" y="148.46" text-anchor="start" font-size="19" font-weight="500">Distill</text>
+<rect class="teal" x="182.00" y="134.00" width="204.93" height="16.00" rx="3"/>
+<text class="ink" x="532.00" y="148.46" text-anchor="end" font-size="19" font-weight="500">77.33%</text>
+<rect class="blue" x="570.00" y="134.00" width="119.17" height="16.00" rx="3"/>
+<text class="ink" x="894.00" y="148.46" text-anchor="end" font-size="19" font-weight="500">3,783</text>
+<text class="ink" x="24.00" y="187.46" text-anchor="start" font-size="19" font-weight="500">Sequential</text>
+<rect class="teal" x="182.00" y="173.00" width="202.28" height="16.00" rx="3"/>
+<text class="ink" x="532.00" y="187.46" text-anchor="end" font-size="19" font-weight="500">76.33%</text>
+<rect class="blue" x="570.00" y="173.00" width="124.15" height="16.00" rx="3"/>
+<text class="ink" x="894.00" y="187.46" text-anchor="end" font-size="19" font-weight="500">3,941</text>
+<text class="ink" x="24.00" y="226.46" text-anchor="start" font-size="19" font-weight="500">Soup</text>
+<rect class="teal" x="182.00" y="212.00" width="200.96" height="16.00" rx="3"/>
+<text class="ink" x="532.00" y="226.46" text-anchor="end" font-size="19" font-weight="500">75.83%</text>
+<rect class="blue" x="570.00" y="212.00" width="115.21" height="16.00" rx="3"/>
+<text class="ink" x="894.00" y="226.46" text-anchor="end" font-size="19" font-weight="500">3,657</text>
+<text class="ink" x="24.00" y="265.46" text-anchor="start" font-size="19" font-weight="500">Router</text>
+<rect class="teal" x="182.00" y="251.00" width="189.47" height="16.00" rx="3"/>
+<text class="ink" x="532.00" y="265.46" text-anchor="end" font-size="19" font-weight="500">71.50%</text>
+<rect class="blue" x="570.00" y="251.00" width="134.20" height="16.00" rx="3"/>
+<text class="ink" x="894.00" y="265.46" text-anchor="end" font-size="19" font-weight="500">4,260</text>
+<text class="ink" x="24.00" y="304.46" text-anchor="start" font-size="19" font-weight="500">Base (seed 2)</text>
+<rect class="teal" x="182.00" y="290.00" width="137.36" height="16.00" rx="3"/>
+<text class="ink" x="532.00" y="304.46" text-anchor="end" font-size="19" font-weight="500">51.83%</text>
+<rect class="blue" x="570.00" y="290.00" width="215.98" height="16.00" rx="3"/>
+<text class="ink" x="894.00" y="304.46" text-anchor="end" font-size="19" font-weight="500">6,856</text>
+<text class="ink" x="24.00" y="343.46" text-anchor="start" font-size="19" font-weight="700">Base</text>
+<rect class="teal" x="182.00" y="329.00" width="132.06" height="16.00" rx="3"/>
+<text class="ink" x="532.00" y="343.46" text-anchor="end" font-size="19" font-weight="700">49.83%</text>
+<rect class="blue" x="570.00" y="329.00" width="225.74" height="16.00" rx="3"/>
+<text class="ink" x="894.00" y="343.46" text-anchor="end" font-size="19" font-weight="700">7,166</text>
+<text class="ink" x="24.00" y="382.46" text-anchor="start" font-size="19" font-weight="500">Random</text>
+<rect class="teal" x="182.00" y="368.00" width="131.18" height="16.00" rx="3"/>
+<text class="ink" x="532.00" y="382.46" text-anchor="end" font-size="19" font-weight="500">49.50%</text>
+<rect class="blue" x="570.00" y="368.00" width="226.44" height="16.00" rx="3"/>
+<text class="ink" x="894.00" y="382.46" text-anchor="end" font-size="19" font-weight="500">7,189</text>
+<text class="ink" x="24.00" y="421.46" text-anchor="start" font-size="19" font-weight="500">Adapter B</text>
+<rect class="teal" x="182.00" y="407.00" width="121.02" height="16.00" rx="3"/>
+<text class="ink" x="532.00" y="421.46" text-anchor="end" font-size="19" font-weight="500">45.67%</text>
+<rect class="blue" x="570.00" y="407.00" width="250.65" height="16.00" rx="3"/>
+<text class="ink" x="894.00" y="421.46" text-anchor="end" font-size="19" font-weight="500">7,957</text>
+</svg>
